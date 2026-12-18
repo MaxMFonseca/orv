@@ -53,6 +53,8 @@ O GitHub Pages publica a raiz da branch `main`. Ao alterar CSS ou JavaScript, at
 
 ### Revisar um capítulo
 
+Consulte o [guia de tradução e revisão](capitulos/AGENTS.md) para exemplos de estilo, vozes dos personagens e glossário.
+
 A primeira linha de cada arquivo deve ser idêntica ao título em `capitulos/indice.js`. A comparação usa **o número da linha** na [revisão inglesa de referência](https://github.com/Bittu5134/ORV-Reader/tree/530a47cc8c806e4d30ab701ba8da51938305dec1/chapters/cont). Ao revisar, preserve as quebras de linha e as linhas vazias reservadas às ilustrações. Dividir ou juntar parágrafos pode deslocar todas as comparações seguintes.
 
 | Marcador no início da linha | Significado |
