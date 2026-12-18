@@ -64,3 +64,14 @@ label{width:100%}
 input{flex:1;min-width:0}
 footer{font-size:12px}
 }
+dialog{width:min(92%,680px);max-height:88dvh;background:#0a1223;color:inherit;border:1px solid #90bfff50;border-radius:16px;padding:clamp(22px,4vw,52px)}
+dialog::backdrop{background:#010613bc;backdrop-filter:blur(8px)}
+body:has(dialog[open]){overflow:hidden}
+dialog form{float:right;font-size:28px;margin-left:12px}
+dialog h2{margin-bottom:24px;font-size:32px}
+dialog a,dialog .bar{color:var(--blue)}
+dialog label{margin-bottom:12px;justify-content:space-between}
+dialog input{width:40%;accent-color:var(--blue)}
+select{font:inherit;padding:6px;border-radius:6px}
+article p{color:#e1e8f6}
+dialog .bar{border-top:1px solid var(--line);padding-top:22px;margin-bottom:0;font-size:14px}
