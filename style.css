@@ -89,25 +89,3 @@ article .voice{background:#1c1d39;color:#dad7ff;border-color:#b4aff4}
 article .quote{font-style:italic}
 article .note{font-size:.85em;color:#adbbd0;border-top:1px solid var(--line);padding-top:1em}
 article .break{text-align:center;letter-spacing:.5em}
-
-/* Keep the title and controls together as the chapter scrolls. */
-dialog.reading{padding-top:0}
-dialog.reading .dialog-head{
- position:sticky;
- top:0;
- background:inherit;
- padding:20px 0 6px;
- border-bottom:1px solid var(--line);
-}
-dialog.reading .dialog-head h2{font-size:26px;margin-bottom:8px}
-dialog.reading .dialog-head form button{justify-content:center;width:36px;height:36px}
-@media(max-width:600px),(max-height:540px){
- dialog.reading .dialog-head{padding-top:10px}
- dialog.reading .dialog-head h2{font-size:20px;margin-bottom:5px}
- #reading-controls .label{letter-spacing:1px}
- .reading-tools{font-size:13px;gap:0 6px}
-}
-@media(max-height:420px){
- dialog.reading .dialog-head h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- #reading-controls .label{display:none}
-}

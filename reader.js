@@ -26,6 +26,23 @@ const guide=[
  'Encarnação — Quem enfrenta os cenários e pode receber o patrocínio de uma constelação.']
 ]
 const dialog=$('dialog'), panel=$('#panel')
+// Older browsers lack native dialog backdrop dismissal.
+if(!('closedBy' in dialog)){
+ let startedOutside=false
+ function outside(event){
+  const {left,right,top,bottom}=dialog.getBoundingClientRect()
+  return event.target===dialog && (event.clientX<left || event.clientX>=right ||
+   event.clientY<top || event.clientY>=bottom)
+ }
+ dialog.addEventListener('pointerdown',event=>{
+  startedOutside=event.button===0 && outside(event)
+ })
+ dialog.addEventListener('click',event=>{
+  if(startedOutside && event.detail && outside(event))dialog.close()
+  startedOutside=false
+ })
+}
+
 function show(title,html,controls=''){
  dialog.classList.toggle("reading",Boolean(controls))
  $('#reading-controls').innerHTML=controls
