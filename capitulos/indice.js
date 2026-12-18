@@ -1,6 +1,7 @@
 const novel = new Map([
   [1, "Prólogo — Três Maneiras de Sobreviver em um Mundo Arruinado"],
   [2, "Episódio 1 — Início do serviço pago (1)"],
+  [3, "Episódio 1 — Início do serviço pago (2)"],
 ])
 
 const sequel = new Map([
