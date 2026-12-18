@@ -60,7 +60,7 @@ O motivo de essas pegadas não sumirem mesmo depois de tanto tempo era que o pr�
 As ‘pegadas’ deixadas nesse Medo jamais desaparecem. Graças a ele, os expedicionários que se aventuravam por ali podiam descobrir com facilidade para onde a equipe anterior tinha ido.
 Com calma, comecei a contar as pegadas.
 <&>「A taxa de sobrevivência das equipes de expedição ao Reino do Medo crescia a cada incursão.」
-Com o tempo, os artistas marciais descobriram uma ‘rota com maior taxa de sobrevivência’. Em outras palavras, durante um bom trecho, bastava contar as pegadas para ter uma ideia do caminho mais seguro.
+Com o tempo, os artistas marciais descobriram uma ‘rota com maior taxa de sobrevivência’. Ou seja, por um tempo, bastava contar as pegadas para ter uma ideia do caminho mais seguro.
 <&>「Dê preferência à direção em que restarem mais pegadas.」
 Um método simples, mas certeiro.
 Eu pretendia segui-lo dessa vez também.
@@ -81,7 +81,7 @@ Já era meio tarde, mas virei de costas para refazer o caminho.
 <!>[Um ‘Medo Desconhecido’ observa você.]
 Mal consegui dar um passo.
 <!>[Um ‘Medo Desconhecido’ observa você!]
-<!>[Um ‘Medo Desconhecido’ faz um alerta!]
+<!>[Um ‘Medo Desconhecido’ alerta você!]
 Meu instinto também me avisava.
 Já tinha sido um erro dar meia-volta.
 Se voltasse agora, havia uma grande chance de morrer.
@@ -91,7 +91,7 @@ Examinando melhor o chão, vi uma espécie de escada branca desenhada na trilha 
 Quanto tempo andei?
 Os olhos da coisa de pescoço comprido piscaram.
 <!>[Um ‘Medo Desconhecido’ observa você.]
-<!>[Um ‘Medo Desconhecido’ faz um alerta.]
+<!>[Um ‘Medo Desconhecido’ alerta você.]
 <?>Acredito que seja o mesmo ‘Medo Desconhecido’.
 Parei por reflexo. No chão onde parei, não havia desenho de escada.
 Os olhos da coisa de pescoço comprido piscaram com uma rapidez anormal e então mudaram de cor.
