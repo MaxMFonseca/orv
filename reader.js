@@ -27,6 +27,7 @@ const guide=[
 ]
 const dialog=$('dialog'), panel=$('#panel')
 function show(title,html,controls=''){
+ dialog.classList.toggle("reading",Boolean(controls))
  $('#reading-controls').innerHTML=controls
  $('#heading').textContent=title
  panel.innerHTML=html
