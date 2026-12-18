@@ -78,4 +78,5 @@ const sequel = new Map([
   [866, "Episódio 47 — Rei do Medo (10)"],
   [867, "Episódio 47 — Rei do Medo (11)"],
   [868, "Episódio 47 — Rei do Medo (12)"],
+  [869, "Episódio 47 — Rei do Medo (13)"],
 ])
