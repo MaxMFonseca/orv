@@ -116,7 +116,7 @@ article .outer.decorated{
  border-inline:.38em solid currentColor;border-radius:.85em
 }
 article .note{font-size:.85em;color:#adbbd0;border-top:1px solid var(--line);padding-top:1em}
-article .break{text-align:center;letter-spacing:.5em}
+article hr{border:0;border-top:1px solid var(--line);margin:1.75em 0}
 
 article .original,article .comparison-error{
  display:block;

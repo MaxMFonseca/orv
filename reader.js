@@ -100,12 +100,12 @@ function formatText(el,kind){
  if(mode==='new')el.classList.add('decorated')
 }
 function paragraph(line){
+ if(line==='***')return document.createElement('hr')
  const el=document.createElement('p')
  const cls=styles[line.slice(0,3)]
  if(richText[cls])formatText(el,cls)
  else if(cls)el.className=cls
  el.textContent=cls?line.slice(3):line
- if(line==='***')el.className='break'
  return el
 }
 
