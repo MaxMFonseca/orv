@@ -26,7 +26,8 @@ const guide=[
  'Encarnação — Quem enfrenta os cenários e pode receber o patrocínio de uma constelação.']
 ]
 const dialog=$('dialog'), panel=$('#panel')
-function show(title,html){
+function show(title,html,controls=''){
+ $('#reading-controls').innerHTML=controls
  $('#heading').textContent=title
  panel.innerHTML=html
  if(!dialog.open) dialog.showModal()
@@ -99,14 +100,14 @@ async function openPage(id){
  const section=chapter?'Continuação · Capítulo '+id:'Guia de leitura · 0'+(id+1)
  const previous=chapter?id>start:id>0
  const next=chapter?id<end:id+1<guide.length
- show(title,`<div class="label">${section}</div>
+ const controls=`<div class="label">${section}</div>
  <div class="reading-tools">
   <button id="toggle"></button>
   <button id="widthToggle"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 3v18M22 3v18M5 12h14m-4-4 4 4-4 4M9 8l-4 4 4 4"/></svg><span></span></button>
- </div>
- <article></article>
+ </div>`
+ show(title,`<article></article>
  <div class="bar">${previous?'<button id="prev">← Anterior</button>':''}
- <button id="next">${next?'Próximo →':'Concluir ✓'}</button></div>`)
+ <button id="next">${next?'Próximo →':'Concluir ✓'}</button></div>`,controls)
  $('article').append(...paragraphs.map(paragraph))
  setType()
  function applyWidth(){

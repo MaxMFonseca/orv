@@ -78,7 +78,7 @@ article p{color:#e1e8f6}
 dialog .bar{border-top:1px solid var(--line);padding-top:22px;margin-bottom:0;font-size:14px}
 #capitulos .label #range{font:inherit}
 summary{cursor:pointer;color:var(--blue);padding:24px 0}
-.reading-tools{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 16px;margin:12px 0;color:var(--blue);font-size:15px}
+.reading-tools{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0;color:var(--blue);font-size:15px}
 .reading-tools button{min-height:40px;gap:7px}
 .reading-tools button:hover{color:white}
 dialog.wide:has(#widthToggle){width:min(96%,1240px);max-width:100%}
@@ -89,3 +89,25 @@ article .voice{background:#1c1d39;color:#dad7ff;border-color:#b4aff4}
 article .quote{font-style:italic}
 article .note{font-size:.85em;color:#adbbd0;border-top:1px solid var(--line);padding-top:1em}
 article .break{text-align:center;letter-spacing:.5em}
+
+/* Keep the title and controls together as the chapter scrolls. */
+dialog:has(#widthToggle){padding-top:0}
+.dialog-head:has(#widthToggle){
+ position:sticky;
+ top:0;
+ background:inherit;
+ padding:20px 0 6px;
+ border-bottom:1px solid var(--line);
+}
+.dialog-head:has(#widthToggle) h2{font-size:26px;margin-bottom:8px}
+.dialog-head:has(#widthToggle) form button{justify-content:center;width:36px;height:36px}
+@media(max-width:600px),(max-height:540px){
+ .dialog-head:has(#widthToggle){padding-top:10px}
+ .dialog-head:has(#widthToggle) h2{font-size:20px;margin-bottom:5px}
+ #reading-controls .label{letter-spacing:1px}
+ .reading-tools{font-size:13px;gap:0 6px}
+}
+@media(max-height:420px){
+ .dialog-head:has(#widthToggle) h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #reading-controls .label{display:none}
+}
