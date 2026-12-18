@@ -30,9 +30,9 @@ No fim, graças aos esforços da Santa da Espada que Rompe o Céu, conseguiram r
 Claro que o Imperador da Espada tinha pedido a mim e a Yoo Joonghyuk que descobríssemos onde ficava o ‘fim do Reino do Medo’. Mas, sinceramente, eu não tinha a menor intenção de atender a esse pedido.
 <&>「Não há uma descrição precisa do ‘fim do Reino do Medo’ em ‘Maneiras de Sobreviver’.」
 Por que faríamos uma coisa dessas com a nossa vida em jogo? Você faria?
-“Dizem que o Reino do Medo é um lugar assustador, mas pelo que ouvi as estratégias para atravessar as áreas inicial e intermediária já são bem conhecidas.”
+“Dizem que o Reino do Medo é um lugar assustador, mas pelo que ouvi as estratégias para atravessar a Área de Entrada e a Área Intermediária já são bem conhecidas.”
 Por mais terrível que fosse a reputação da Expedição ao Reino do Medo, o número de expedições já passava de cem.
-À custa de inúmeras mortes, os artistas marciais foram descobrindo aos poucos como enfrentar o Reino do Medo. Alguns, em especial, já dominavam as estratégias para as áreas inicial e intermediária.
+À custa de inúmeras mortes, os artistas marciais foram descobrindo aos poucos como enfrentar o Reino do Medo. Alguns, em especial, já dominavam as estratégias para a Área de Entrada e a Área Intermediária.
 Entre os mestres ligados aos Cinco Grandes Sábios, havia até quem tivesse alcançado rapidamente a transcendência graças às incursões no Reino do Medo.
 Eu também tinha conseguido informações a respeito em ‘Maneiras de Sobreviver’.
 Por isso, por mais aterrorizante que fosse o Reino do Medo, eu estava confiante de que conseguiria sobreviver até certo ponto.
@@ -63,7 +63,7 @@ Nunca imaginei que Murim fosse fazer negócios com ele.
 “Mas, se perderam contato, isso quer dizer que...”
 Cheongae assentiu, sombrio.
 “Nas últimas três expedições, ninguém voltou vivo de lá.”
-Talvez fosse por causa das palavras de Cheongae. Os rostos das pessoas enfileiradas na arena já não me pareciam os mesmos. O que antes eu tomara por solenidade era o pavor da morte estampado em cada rosto. Alguns até desatavam a chorar ou acenavam em despedida.
+Talvez fosse pelo que Cheongae tinha acabado de dizer. Agora eu via de outro jeito as pessoas na fila da arena. Antes, achei que estivessem sérias por causa da cerimônia. Mas o que eu via no rosto delas era medo de morrer. Algumas até começavam a chorar ou acenavam se despedindo.
 “Não deve ser nada de mais.”
 Eu sabia que não se devia dizer uma coisa dessas no <Fluxo Estelar>.
 Mas dessa vez tinha meus motivos.
@@ -104,7 +104,7 @@ Yoo Joonghyuk, indiferente àquela ovação, esquadrinhava a plateia com um olha
 “Senhor, preciso ir. Tenho que me encontrar com meu grupo.”
 “Está bem.”
 “Até a próxima.”
-Despedi-me às pressas de Cheongae e fui abrindo caminho pela multidão rumo ao palco.
+Me despedi correndo de Cheongae e fui abrindo caminho pela multidão rumo ao palco.
 Enquanto isso, o discurso continuava.
 “O nome deste menino é Yoo Joonghyuk. Ele é discípulo da célebre ‘Santa da Espada que Rompe o Céu’.”
 Enfim começavam as apresentações.
@@ -126,7 +126,7 @@ Como se já não bastasse ter aparecido um discípulo da Santa da Espada que Rom
 Ao ouvir os protestos da multidão, comecei a entender o que se passava.
 A princípio, o herdeiro do clã Namgung devia comandar aquela expedição.
 Mas Yoo Joonghyuk apareceu de repente e tomou o lugar dele.
-“Ei, Imperador da Espada! Desta vez era a vez do clã Namgung mandar um líder! E agora vem dizer que vai pôr um forasteiro no comando?”
+“Ei, Imperador da Espada! Agora era a vez do clã Namgung mandar um líder! E agora vem dizer que vai pôr um forasteiro no comando?”
 “Ele não é um forasteiro!”
 Carregada de uma profunda energia interna, a voz poderosa do Imperador da Espada reverberou por toda a arena.
 “Ele é discípulo da Santa da Espada que Rompe o Céu! Mesmo sem laços de sangue com os Namgung, se herdou as artes marciais dela, é como se fosse da família!”
@@ -171,6 +171,6 @@ Soube por instinto. Era a encarnação que tinha ativado [Detecção de Mentiras
 E uma sombra imensa a segurava pelo colarinho.
 Até então, tinha encontrado um sem-número de seres poderosos. Tinha visto os Arcanjos do <Éden>, os doze deuses do <Olimpo> e enfrentado o gigantesco Asmodeus.
 Mas por quê?
-Ao menos naquele instante, não me parecia que nenhum deles fosse capaz de derrotar aquele ser nos domínios de Murim.
+Naquele instante, pelo menos ali em Murim, nenhum deles me parecia capaz de derrotar aquele ser.
 “A Santa da Espada que Rompe o Céu.”
 Ali estava a divindade das artes marciais.
