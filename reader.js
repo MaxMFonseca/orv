@@ -54,7 +54,7 @@ function show(title,html,controls=''){
 }
 document.querySelectorAll('[data-about]').forEach(el=>el.onclick=()=>show('Sobre e créditos',`
  <p>ORV Brasil é um projeto independente de fãs de <em>Omniscient Reader’s Viewpoint</em>, de singNsong. Não há vínculo oficial com os autores ou a editora.</p>
- <p>A continuação é uma retradução não oficial para o português brasileiro a partir do inglês. Usamos GPT para traduzir e revisar os capítulos. O texto pode conter erros. A versão em inglês está disponível no <a href="https://github.com/Bittu5134/ORV-Reader/tree/main/chapters/cont">ORV Reader, de Bittu5134 ↗</a></p>
+ <p>Este projeto é uma retradução não oficial para o português brasileiro a partir do inglês. Usamos GPT para traduzir e revisar os capítulos. O texto pode conter erros. A versão em inglês está disponível no <a href="https://github.com/Bittu5134/ORV-Reader/tree/main/chapters">ORV Reader, de Bittu5134 ↗</a></p>
  <p>Agradecemos aos tradutores da versão em inglês. O site e o guia de leitura foram criados de forma independente.</p>
  <p>Os marcadores e as preferências ficam neste navegador.</p>`))
 
@@ -72,15 +72,26 @@ function applyBackdrop(){
  dialog.classList.toggle('deep-backdrop',Boolean(state.deepBackdrop))
 }
 applyBackdrop()
-const numbers=[...sequel.keys()]
-const start=numbers[0], end=numbers.at(-1)
-$('#range').textContent=start===end?start??'':start+'–'+end
+// Keep legacy numeric guide and sequel bookmarks separate from novel chapters.
+const pages=new Map()
+function register(entries,label,group,key){
+ const ids=[...entries.keys()].map(key)
+ let i=0
+ for(const [number,title] of entries){
+  const id=ids[i]
+  pages.set(id,{id,number,title,label,group,previous:ids[i-1],next:ids[i+1]})
+  i++
+ }
+}
+register(novel,'História principal','orv',n=>'orv:'+n)
+register(sequel,'Continuação','cont',n=>n)
+register(new Map(guide.map(([title],i)=>[i,title])),'Guia de leitura','guide',n=>n)
 function resume(){
  $('#read span').textContent=state.last!=null?'Continuar lendo':'Começar a ler'
 }
-if(!sequel.has(state.last)&&!guide[state.last])delete state.last
+if(!pages.has(state.last))delete state.last
 resume()
-$('#read').onclick=()=>openPage(state.last??start??0)
+$('#read').onclick=()=>openPage(state.last??pages.keys().next().value)
 
 const styles={'<!>':'system','<&>':'quote','<@>':'constellation','<#>':'outer','<?>':'note'}
 const richText={
@@ -117,8 +128,8 @@ function paragraph(line){
 }
 
 // Pin the original revision: blank lines and illustration slots count toward line numbers.
-const originalRoot='https://raw.githubusercontent.com/Bittu5134/ORV-Reader/530a47cc8c806e4d30ab701ba8da51938305dec1/chapters/cont'
-function enableComparison(article,id,signal){
+const originalRoot='https://raw.githubusercontent.com/Bittu5134/ORV-Reader/530a47cc8c806e4d30ab701ba8da51938305dec1/chapters'
+function enableComparison(article,{group,number},signal){
  const toggle=$('#toggleEnglish')
  const rows=article.querySelectorAll('p[data-line]')
  function allOpen(){
@@ -140,10 +151,12 @@ function enableComparison(article,id,signal){
  refresh()
  let source
  async function loadOriginal(){
-  const response=await fetch(originalRoot+'/'+id+'.txt',{signal})
+  const main=group==='orv'
+  const file=main?'chap_'+String(number).padStart(5,'0'):number
+  const response=await fetch(originalRoot+'/'+group+'/'+file+'.txt',{signal})
   if(!response.ok)throw Error()
   const lines=(await response.text()).split(/\r?\n/)
-  if(!lines[0].startsWith('<title>'+id+' '))throw Error()
+  if(!lines[0].startsWith(main?'<title>Ch '+number+':':'<title>'+number+' '))throw Error()
   return lines
  }
  async function reveal(targets){
@@ -197,15 +210,16 @@ let request
 dialog.addEventListener('close',()=>request?.abort())
 async function openPage(id){
  request?.abort()
- const chapter=sequel.has(id)
- const title=chapter?sequel.get(id):guide[id][0]
+ const page=pages.get(id)
+ const {title,number,group,label,previous,next}=page
+ const chapter=group!=='guide'
  let paragraphs
  if(chapter){
   request=new AbortController()
   const {signal}=request
   show(title,'<p role="status">Carregando capítulo…</p>')
   try{
-   const response=await fetch('capitulos/'+id+'.txt',{signal})
+   const response=await fetch('capitulos/'+number+'.txt',{signal})
    if(!response.ok)throw Error()
    const [heading,...lines]=(await response.text()).split(/\r?\n/)
    if(signal.aborted)return
@@ -228,9 +242,7 @@ async function openPage(id){
  state.last=id
  save()
  resume()
- const section=chapter?'Continuação · Capítulo '+id:'Guia de leitura · 0'+(id+1)
- const previous=chapter?id>start:id>0
- const next=chapter?id<end:id+1<guide.length
+ const section=chapter?label+' · Capítulo '+number:label+' · 0'+(number+1)
  const controls=`<div class="label">${section}</div>
  ${chapter?`<div class="reading-stats">${readingStats(paragraphs)}</div>`:''}
  <div class="reading-tools">
@@ -239,11 +251,11 @@ async function openPage(id){
   <button id="widthToggle"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 3v18M22 3v18M5 12h14m-4-4 4 4-4 4M9 8l-4 4 4 4"/></svg><span></span></button>
  </div>`
  show(title,`<article></article>
- <div class="bar">${previous?'<button id="prev">← Anterior</button>':''}
+ <div class="bar">${previous!=null?'<button id="prev">← Anterior</button>':''}
  <button id="next">${next?'Próximo →':'Concluir ✓'}</button></div>`,controls)
  const article=$('article')
  article.append(...paragraphs)
- if(chapter)enableComparison(article,id,request.signal)
+ if(chapter)enableComparison(article,page,request.signal)
  setType()
  function applyWidth(){
   dialog.classList.toggle('wide',!!state.wide)
@@ -263,9 +275,9 @@ async function openPage(id){
  }
  refresh()
  toggle.onclick=()=>{bookmark(id);refresh()}
- if(previous)$('#prev').onclick=()=>openPage(id-1)
+ if(previous!=null)$('#prev').onclick=()=>openPage(previous)
  $('#next').onclick=()=>{
-  if(next)return openPage(id+1)
+  if(next)return openPage(next)
   delete state.last
   save()
   resume()
@@ -283,10 +295,10 @@ function render(saved=false){
  list.replaceChildren()
  if(!saved)$('#guide').replaceChildren()
  const query=normalize($('input').value.trim())
- const entries=[...sequel,...guide.map(([title],id)=>[id,title])]
- for(const [id,title] of entries){
-  const chapter=sequel.has(id)
-  const number=chapter?id:'0'+(id+1)
+ let currentGroup
+ for(const {id,title,group,label,number:index} of pages.values()){
+  const chapter=group!=='guide'
+  const number=chapter?index:'0'+(index+1)
   const marked=state.marks.includes(id)
   if(saved?!marked:!normalize(number+' '+title).includes(query))continue
   const row=document.createElement('div')
@@ -297,6 +309,14 @@ function render(saved=false){
   row.lastChild.ariaLabel=(marked?'Desmarcar ':'Marcar ')+title
   row.lastChild.onclick=()=>{bookmark(id);if(saved)render(true)}
   const target=saved||chapter?list:$('#guide')
+  if(chapter&&!saved&&group!==currentGroup){
+   currentGroup=group
+   const numbers=[...(group==='orv'?novel:sequel).keys()]
+   const heading=document.createElement('h3')
+   heading.className='label'
+   heading.textContent='ORV · '+label+' · '+numbers[0]+'–'+numbers.at(-1)
+   list.append(heading)
+  }
   target.append(row)
  }
  if(!saved){

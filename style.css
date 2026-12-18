@@ -82,7 +82,8 @@ dialog.deep-backdrop::backdrop{background:rgb(var(--tint) / 90%);backdrop-filter
 select{font:inherit;padding:6px;border-radius:6px}
 article p{color:#e1e8f6}
 dialog .bar{border-top:1px solid var(--line);padding-top:22px;margin-bottom:0;font-size:14px}
-#capitulos .label #range{font:inherit}
+#list h3{padding:28px 0 16px;border-bottom:1px solid var(--line)}
+#list h3:first-child{padding-top:16px}
 summary{cursor:pointer;color:var(--blue);padding:24px 0}
 #reading-controls .label{font-size:15px;letter-spacing:1.5px}
 .reading-stats{margin-top:6px;font-size:14px;color:var(--muted,#adbbd0)}
