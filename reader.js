@@ -89,6 +89,46 @@ function paragraph(line){
  return el
 }
 
+// Pin the original revision: blank lines and illustration slots count toward line numbers.
+const originalRoot='https://raw.githubusercontent.com/Bittu5134/ORV-Reader/530a47cc8c806e4d30ab701ba8da51938305dec1/chapters/cont'
+function enableComparison(article,id,signal){
+ let source
+ async function loadOriginal(){
+  const response=await fetch(originalRoot+'/'+id+'.txt',{signal})
+  if(!response.ok)throw Error()
+  const lines=(await response.text()).split(/\r?\n/)
+  if(!lines[0].startsWith('<title>'+id+' '))throw Error()
+  return lines
+ }
+ article.addEventListener('contextmenu',async event=>{
+  const row=event.target.closest('p[data-line]')
+  if(!row)return
+  event.preventDefault()
+  const current=row.querySelector('.original')
+  if(current){
+   current.remove()
+   if(!current.classList.contains('failed'))return
+  }
+  const original=document.createElement('span')
+  original.className='original'
+  original.textContent='Carregando original…'
+  row.append(original)
+  try{
+   source??=loadOriginal()
+   const lines=await source
+   const line=lines[row.dataset.line]?.trim()
+   if(!line||/^<(img|cover)>/.test(line))throw Error()
+   original.lang='en'
+   original.textContent=line.replace(/^<[!#&@?]>\s*/,'')
+  }catch{
+   if(signal.aborted)return
+   source=undefined
+   original.textContent='Não foi possível carregar o original. Clique com o botão direito para tentar novamente.'
+   original.classList.add('failed')
+  }
+ })
+}
+
 let request
 dialog.addEventListener('close',()=>request?.abort())
 async function openPage(id){
@@ -105,7 +145,12 @@ async function openPage(id){
    if(!response.ok)throw Error()
    const [heading,...lines]=(await response.text()).split(/\r?\n/)
    if(signal.aborted)return
-   paragraphs=lines.filter(line=>line.trim())
+   paragraphs=lines.flatMap((line,index)=>{
+    if(!line.trim())return []
+    const row=paragraph(line)
+    row.dataset.line=index+1
+    return [row]
+   })
    if(heading!==title||!paragraphs.length)throw Error()
   }catch{
    if(signal.aborted)return
@@ -114,7 +159,7 @@ async function openPage(id){
    return
   }
  }else{
-  paragraphs=guide[id].slice(1)
+  paragraphs=guide[id].slice(1).map(paragraph)
  }
  state.last=id
  save()
@@ -130,7 +175,9 @@ async function openPage(id){
  show(title,`<article></article>
  <div class="bar">${previous?'<button id="prev">← Anterior</button>':''}
  <button id="next">${next?'Próximo →':'Concluir ✓'}</button></div>`,controls)
- $('article').append(...paragraphs.map(paragraph))
+ const article=$('article')
+ article.append(...paragraphs)
+ if(chapter)enableComparison(article,id,request.signal)
  setType()
  function applyWidth(){
   dialog.classList.toggle('wide',!!state.wide)

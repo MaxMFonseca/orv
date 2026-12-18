@@ -91,3 +91,16 @@ article .voice{background:#1c1d39;color:#dad7ff;border-color:#b4aff4}
 article .quote{font-style:italic}
 article .note{font-size:.85em;color:#adbbd0;border-top:1px solid var(--line);padding-top:1em}
 article .break{text-align:center;letter-spacing:.5em}
+
+article .original{
+ display:block;
+ margin-top:.6em;
+ padding:.45em .85em;
+ border-left:2px solid #83baff;
+ background:#8dbfff0d;
+ color:#bcd5ef;
+ font:normal .9em/1.6 Georgia,serif;
+ letter-spacing:normal;
+ text-align:left;
+}
+article .original:lang(en)::before{content:"EN";font:600 11px Arial,sans-serif;letter-spacing:1px;color:var(--blue);margin-right:10px}
