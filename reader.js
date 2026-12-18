@@ -100,12 +100,25 @@ async function openPage(id){
  const previous=chapter?id>start:id>0
  const next=chapter?id<end:id+1<guide.length
  show(title,`<div class="label">${section}</div>
- <button id="toggle"></button>
+ <div class="reading-tools">
+  <button id="toggle"></button>
+  <button id="widthToggle"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 3v18M22 3v18M5 12h14m-4-4 4 4-4 4M9 8l-4 4 4 4"/></svg><span></span></button>
+ </div>
  <article></article>
  <div class="bar">${previous?'<button id="prev">← Anterior</button>':''}
  <button id="next">${next?'Próximo →':'Concluir ✓'}</button></div>`)
  $('article').append(...paragraphs.map(paragraph))
  setType()
+ function applyWidth(){
+  dialog.classList.toggle('wide',!!state.wide)
+  $('#widthToggle span').textContent=state.wide?'Largura padrão':'Ampliar largura'
+ }
+ applyWidth()
+ $('#widthToggle').onclick=()=>{
+  state.wide=!state.wide
+  applyWidth()
+  save()
+ }
  const toggle=$('#toggle')
  function refresh(){
   toggle.textContent=state.marks.includes(id)?'Remover marcador':'Marcar página'
