@@ -3,6 +3,7 @@ const novel = new Map([
   [2, "Episódio 1 — Início do serviço pago (1)"],
   [3, "Episódio 1 — Início do serviço pago (2)"],
   [4, "Episódio 1 — Início do serviço pago (3)"],
+  [5, "Episódio 1 — Início do serviço pago (4)"],
 ])
 
 const sequel = new Map([
