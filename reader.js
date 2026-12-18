@@ -61,7 +61,7 @@ document.querySelectorAll('[data-about]').forEach(el=>el.onclick=()=>show('Sobre
 function loadState(){
  try{return JSON.parse(localStorage.getItem('orv-br'))||{}}catch{return {}}
 }
-const state={theme:'blue',marks:[],size:20,font:'serif',...loadState()}
+const state={theme:'blue',marks:[],size:20,font:'sans-serif',...loadState()}
 const themes={light:'Claro',cream:'Creme',blue:'Azul',black:'Preto'}
 if(!Object.hasOwn(themes,state.theme))state.theme='blue'
 document.documentElement.dataset.theme=state.theme
