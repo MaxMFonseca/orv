@@ -61,7 +61,10 @@ document.querySelectorAll('[data-about]').forEach(el=>el.onclick=()=>show('Sobre
 function loadState(){
  try{return JSON.parse(localStorage.getItem('orv-br'))||{}}catch{return {}}
 }
-const state={marks:[],size:20,font:'serif',...loadState()}
+const state={theme:'blue',marks:[],size:20,font:'serif',...loadState()}
+const themes={light:'Claro',blue:'Azul',black:'Preto'}
+if(!Object.hasOwn(themes,state.theme))state.theme='blue'
+document.documentElement.dataset.theme=state.theme
 function save(){
  try{localStorage.setItem('orv-br',JSON.stringify(state))}catch{}
 }
@@ -249,10 +252,19 @@ function setType(){
 }
 $('#prefs').onclick=()=>{
  show('Preferências de leitura',`
+ <fieldset class="themes"><legend>Tema</legend>
+ ${Object.entries(themes).map(([key,name])=>`
+  <label><input type="radio" name="theme" value="${key}" ${key===state.theme?'checked':''}>${name}</label>`).join('')}
+ </fieldset>
  <label>Fonte<select><option value="serif">Com serifa</option><option value="sans-serif">Sem serifa</option></select></label>
  <label>Tamanho<input type="range" min="16" max="32" value="${state.size}"><output></output></label>
  <label>Fundo mais escuro e desfocado<input id="deepBackdrop" type="checkbox"></label>
  <article><p>Uma história pode mudar o mundo de quem a lê.</p></article>`)
+ $('.themes').onchange=event=>{
+  state.theme=event.target.value
+  document.documentElement.dataset.theme=state.theme
+  save()
+ }
  const backdrop=$('#deepBackdrop')
  backdrop.checked=Boolean(state.deepBackdrop)
  backdrop.onchange=()=>{
