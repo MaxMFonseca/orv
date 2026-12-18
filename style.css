@@ -83,6 +83,8 @@ article p{color:#e1e8f6}
 dialog .bar{border-top:1px solid var(--line);padding-top:22px;margin-bottom:0;font-size:14px}
 #capitulos .label #range{font:inherit}
 summary{cursor:pointer;color:var(--blue);padding:24px 0}
+#reading-controls .label{font-size:15px;letter-spacing:1.5px}
+#toggle{min-width:40px}
 .reading-tools{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0;color:var(--blue);font-size:15px}
 .reading-tools button{min-height:40px;gap:7px}
 .reading-tools button:hover{color:white}

@@ -249,7 +249,9 @@ async function openPage(id){
  }
  const toggle=$('#toggle')
  function refresh(){
-  toggle.textContent=state.marks.includes(id)?'Remover marcador':'Marcar página'
+  const marked=state.marks.includes(id)
+  toggle.innerHTML=icon("mark",marked)
+  toggle.ariaLabel=toggle.title=marked?"Remover marcador":"Marcar página"
  }
  refresh()
  toggle.onclick=()=>{bookmark(id);refresh()}
