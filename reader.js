@@ -291,8 +291,8 @@ $('#prefs').onclick=()=>{
     <label>${info.label}
      <select data-kind="${kind}">
       <option value="plain">Simples</option>
-      <option value="current">Atual · ${kind==='quote'?'Itálico':'Faixa'}</option>
-      <option value="new">Novo · ${info.decoration}</option>
+      <option value="current">${kind==='quote'?'Itálico':'Faixa'}</option>
+      <option value="new">${info.decoration}</option>
      </select>
     </label>
     <p>${info.sample}</p>`).join('')}
