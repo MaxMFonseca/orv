@@ -82,11 +82,28 @@ if(!sequel.has(state.last)&&!guide[state.last])delete state.last
 resume()
 $('#read').onclick=()=>openPage(state.last??start??0)
 
-const styles={'<!>':'system','<&>':'quote','<@>':'voice','<#>':'voice','<?>':'note'}
+const styles={'<!>':'system','<&>':'quote','<@>':'constellation','<#>':'outer','<?>':'note'}
+const richText={
+ quote:{label:'Citações',decoration:'Cantos',sample:'「A probabilidade é suficiente.」'},
+ constellation:{label:'Falas das Constelações',decoration:'Colchetes',sample:'[Fujam! Todos vocês…!]'},
+ outer:{label:'Falas dos Deuses Exteriores',decoration:'Moldura',sample:'【Quer mesmo saber?】'}
+}
+state.textStyles??={}
+function styleFor(kind){
+ const style=state.textStyles[kind]
+ return ['plain','current','new'].includes(style)?style:'new'
+}
+function formatText(el,kind){
+ const mode=styleFor(kind)
+ el.className=kind
+ if(mode==='current')el.classList.add(kind==='quote'?'italic':'voice')
+ if(mode==='new')el.classList.add('decorated')
+}
 function paragraph(line){
  const el=document.createElement('p')
  const cls=styles[line.slice(0,3)]
- if(cls)el.className=cls
+ if(richText[cls])formatText(el,cls)
+ else if(cls)el.className=cls
  el.textContent=cls?line.slice(3):line
  if(line==='***')el.className='break'
  return el
@@ -256,10 +273,34 @@ $('#prefs').onclick=()=>{
  ${Object.entries(themes).map(([key,name])=>`
   <label><input type="radio" name="theme" value="${key}" ${key===state.theme?'checked':''}>${name}</label>`).join('')}
  </fieldset>
- <label>Fonte<select><option value="serif">Com serifa</option><option value="sans-serif">Sem serifa</option></select></label>
+ <label>Fonte<select id="font"><option value="serif">Com serifa</option><option value="sans-serif">Sem serifa</option></select></label>
  <label>Tamanho<input type="range" min="16" max="32" value="${state.size}"><output></output></label>
  <label>Desfoque e tonalidade mais intensos<input id="deepBackdrop" type="checkbox"></label>
- <article><p>Uma história pode mudar o mundo de quem a lê.</p></article>`)
+ <article>
+  <p>Uma história pode mudar o mundo de quem a lê.</p>
+  <details class="text-styles"><summary>Estilos de texto</summary>
+   ${Object.entries(richText).map(([kind,info])=>`
+    <label>${info.label}
+     <select data-kind="${kind}">
+      <option value="plain">Simples</option>
+      <option value="current">Atual · ${kind==='quote'?'Itálico':'Faixa'}</option>
+      <option value="new">Novo · ${info.decoration}</option>
+     </select>
+    </label>
+    <p>${info.sample}</p>`).join('')}
+  </details>
+ </article>`)
+ for(const select of panel.querySelectorAll('[data-kind]')){
+  const kind=select.dataset.kind
+  const preview=select.closest('label').nextElementSibling
+  select.value=styleFor(kind)
+  formatText(preview,kind)
+  select.onchange=()=>{
+   state.textStyles[kind]=select.value
+   formatText(preview,kind)
+   save()
+  }
+ }
  $('.themes').onchange=event=>{
   state.theme=event.target.value
   document.documentElement.dataset.theme=state.theme
@@ -272,14 +313,14 @@ $('#prefs').onclick=()=>{
   applyBackdrop()
   save()
  }
- $('select').value=state.font
+ $('#font').value=state.font
  function update(){
-  state.font=$('select').value
+  state.font=$('#font').value
   state.size=$('[type=range]').value
   $('output').textContent=state.size+' px'
   setType()
   save()
  }
- $('select').onchange=$('[type=range]').oninput=update
+ $('#font').onchange=$('[type=range]').oninput=update
  update()
 }
