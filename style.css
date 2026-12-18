@@ -118,7 +118,7 @@ article .outer.decorated{
 article .note{font-size:.85em;color:#adbbd0;border-top:1px solid var(--line);padding-top:1em}
 article .break{text-align:center;letter-spacing:.5em}
 
-article .original{
+article .original,article .comparison-error{
  display:block;
  margin-top:.6em;
  padding:.45em .85em;
@@ -192,4 +192,3 @@ article .original:lang(en)::before{content:"EN";font:600 11px Arial,sans-serif;l
   .hero:after{background:linear-gradient(transparent 240px,var(--page) 360px)}
  }
 }
-.reading-tools button:disabled{opacity:.5;cursor:default;color:inherit}
