@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 490" fill="white">
+<title>ORV — Relógio celeste</title>
+<g stroke="white" fill="none">
+<circle cx="200" cy="49" r="38" stroke-width="12"/>
+<circle cx="200" cy="292" r="185" stroke-width="14"/>
+<circle cx="200" cy="292" r="169" stroke-width="3"/>
+</g>
+<path d="M184 80H216L220 108H180Z M175 75H225V84H175Z M179 70V57L187 50V70Z M192 70V48H197V70Z M203 70V48H208V70Z M213 70V50L221 57V70Z"/>
+<defs><mask id="cut" x="-200" y="-200" width="400" height="400" maskUnits="userSpaceOnUse"><rect x="-200" y="-200" width="400" height="400" fill="white"/><g transform="rotate(73)"><path fill="black" stroke="black" stroke-width="7" d="M-5-10V-77L-14-85L-5-93L0-111L5-93L14-85L5-77V-10Z"/></g><g transform="rotate(231)"><path fill="black" stroke="black" stroke-width="7" d="M-5-10V-58L-14-66L-5-74L0-92L5-74L14-66L5-58V-10Z"/></g><circle r="21" fill="black"/></mask></defs><g transform="translate(200 292)"><g mask="url(#cut)">
+<g transform="rotate(0)">
+<path d="M13-158l6 6-6 6-6-6Z" transform="rotate(10)"/>
+<path transform="translate(-23 -151)" d="M0 0H7L12 10L18 0H22L14 14L22 30H15L9 18L3 30H-1L7 14Z"/>
+<path transform="translate(1 -151)" d="M0 0H10V3H8V27H10V30H0V27H2V3H0Z"/>
+<path transform="translate(13 -151)" d="M0 0H10V3H8V27H10V30H0V27H2V3H0Z"/>
+</g>
+<g transform="rotate(30)">
+<path d="M13-158l6 6-6 6-6-6Z" transform="rotate(10)"/>
+<path transform="translate(-5 -151)" d="M0 0H10V3H8V27H10V30H0V27H2V3H0Z"/>
+</g>
+<g transform="rotate(60)">
+<path d="M13-158l6 6-6 6-6-6Z" transform="rotate(10)"/>
+<path transform="translate(-11 -151)" d="M0 0H10V3H8V27H10V30H0V27H2V3H0Z"/>
+<path transform="translate(1 -151)" d="M0 0H10V3H8V27H10V30H0V27H2V3H0Z"/>
+</g>
+<g transform="rotate(90)">
+<path d="M13-158l6 6-6 6-6-6Z" transform="rotate(10)"/>
+<path transform="translate(-17 -151)" d="M0 0H10V3H8V27H10V30H0V27H2V3H0Z"/>
+<path transform="translate(-5 -151)" d="M0 0H10V3H8V27H10V30H0V27H2V3H0Z"/>
+<path transform="translate(7 -151)" d="M0 0H10V3H8V27H10V30H0V27H2V3H0Z"/>
+</g>
+<g transform="rotate(120)">
+<path d="M13-158l6 6-6 6-6-6Z" transform="rotate(10)"/>
+<path transform="translate(-17 -151)" d="M0 0H10V3H8V27H10V30H0V27H2V3H0Z"/>
+<path transform="translate(-5 -151)" d="M0 0H7L13 21L19 0H23L13 30H10Z"/>
+</g>
+<g transform="rotate(150)">
+<path d="M13-158l6 6-6 6-6-6Z" transform="rotate(10)"/>
+<path transform="translate(-11 -151)" d="M0 0H7L13 21L19 0H23L13 30H10Z"/>
+</g>
+<g transform="rotate(180)">
+<path d="M13-158l6 6-6 6-6-6Z" transform="rotate(10)"/>
+<path transform="translate(-17 -151)" d="M0 0H7L13 21L19 0H23L13 30H10Z"/>
+<path transform="translate(7 -151)" d="M0 0H10V3H8V27H10V30H0V27H2V3H0Z"/>
+</g>
+<g transform="rotate(210)">
+<path d="M13-158l6 6-6 6-6-6Z" transform="rotate(10)"/>
+<path transform="translate(-23 -151)" d="M0 0H7L13 21L19 0H23L13 30H10Z"/>
+<path transform="translate(1 -151)" d="M0 0H10V3H8V27H10V30H0V27H2V3H0Z"/>
+<path transform="translate(13 -151)" d="M0 0H10V3H8V27H10V30H0V27H2V3H0Z"/>
+</g>
+<g transform="rotate(240)">
+<path d="M13-158l6 6-6 6-6-6Z" transform="rotate(10)"/>
+<path transform="translate(-29 -151)" d="M0 0H7L13 21L19 0H23L13 30H10Z"/>
+<path transform="translate(-5 -151)" d="M0 0H10V3H8V27H10V30H0V27H2V3H0Z"/>
+<path transform="translate(7 -151)" d="M0 0H10V3H8V27H10V30H0V27H2V3H0Z"/>
+<path transform="translate(19 -151)" d="M0 0H10V3H8V27H10V30H0V27H2V3H0Z"/>
+</g>
+<g transform="rotate(270)">
+<path d="M13-158l6 6-6 6-6-6Z" transform="rotate(10)"/>
+<path transform="translate(-17 -151)" d="M0 0H10V3H8V27H10V30H0V27H2V3H0Z"/>
+<path transform="translate(-5 -151)" d="M0 0H7L12 10L18 0H22L14 14L22 30H15L9 18L3 30H-1L7 14Z"/>
+</g>
+<g transform="rotate(300)">
+<path d="M13-158l6 6-6 6-6-6Z" transform="rotate(10)"/>
+<path transform="translate(-11 -151)" d="M0 0H7L12 10L18 0H22L14 14L22 30H15L9 18L3 30H-1L7 14Z"/>
+</g>
+<g transform="rotate(330)">
+<path d="M13-158l6 6-6 6-6-6Z" transform="rotate(10)"/>
+<path transform="translate(-17 -151)" d="M0 0H7L12 10L18 0H22L14 14L22 30H15L9 18L3 30H-1L7 14Z"/>
+<path transform="translate(7 -151)" d="M0 0H10V3H8V27H10V30H0V27H2V3H0Z"/>
+</g>
+<circle r="107" stroke="white" stroke-width="4" fill="none"/>
+<path transform="rotate(0)" d="M0-98L5-89L0-73L-5-89Z"/>
+<path transform="rotate(15)" d="M0-98L5-89L0-73L-5-89Z"/>
+<path transform="rotate(30)" d="M0-98L5-89L0-73L-5-89Z"/>
+<path transform="rotate(45)" d="M0-98L5-89L0-73L-5-89Z"/>
+<path transform="rotate(60)" d="M0-98L5-89L0-73L-5-89Z"/>
+<path transform="rotate(75)" d="M0-98L5-89L0-73L-5-89Z"/>
+<path transform="rotate(90)" d="M0-98L5-89L0-73L-5-89Z"/>
+<path transform="rotate(105)" d="M0-98L5-89L0-73L-5-89Z"/>
+<path transform="rotate(120)" d="M0-98L5-89L0-73L-5-89Z"/>
+<path transform="rotate(135)" d="M0-98L5-89L0-73L-5-89Z"/>
+<path transform="rotate(150)" d="M0-98L5-89L0-73L-5-89Z"/>
+<path transform="rotate(165)" d="M0-98L5-89L0-73L-5-89Z"/>
+<path transform="rotate(180)" d="M0-98L5-89L0-73L-5-89Z"/>
+<path transform="rotate(195)" d="M0-98L5-89L0-73L-5-89Z"/>
+<path transform="rotate(210)" d="M0-98L5-89L0-73L-5-89Z"/>
+<path transform="rotate(225)" d="M0-98L5-89L0-73L-5-89Z"/>
+<path transform="rotate(240)" d="M0-98L5-89L0-73L-5-89Z"/>
+<path transform="rotate(255)" d="M0-98L5-89L0-73L-5-89Z"/>
+<path transform="rotate(270)" d="M0-98L5-89L0-73L-5-89Z"/>
+<path transform="rotate(285)" d="M0-98L5-89L0-73L-5-89Z"/>
+<path transform="rotate(300)" d="M0-98L5-89L0-73L-5-89Z"/>
+<path transform="rotate(315)" d="M0-98L5-89L0-73L-5-89Z"/>
+<path transform="rotate(330)" d="M0-98L5-89L0-73L-5-89Z"/>
+<path transform="rotate(345)" d="M0-98L5-89L0-73L-5-89Z"/>
+<path fill-rule="evenodd" d="M0-70L9-21L45-45L21-9L70 0L21 9L45 45L9 21L0 70L-9 21L-45 45L-21 9L-70 0L-21-9L-45-45L-9-21Z M0-42L5-13L22-22L13-5L42 0L13 5L22 22L5 13L0 42L-5 13L-22 22L-13 5L-42 0L-13-5L-22-22L-5-13Z"/>
+</g><g transform="rotate(73)"><path stroke="none" d="M-5-10V-77L-14-85L-5-93L0-111L5-93L14-85L5-77V-10Z" id="hand73"/></g><g transform="rotate(231)"><path stroke="none" d="M-5-10V-58L-14-66L-5-74L0-92L5-74L14-66L5-58V-10Z" id="hand231"/></g><circle r="11" fill="none" stroke="white" stroke-width="10"/></g></svg>
