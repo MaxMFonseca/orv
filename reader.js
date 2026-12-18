@@ -100,10 +100,11 @@ function enableComparison(article,id,signal){
   if(!lines[0].startsWith('<title>'+id+' '))throw Error()
   return lines
  }
- article.addEventListener('contextmenu',async event=>{
+ article.addEventListener('click',async event=>{
   const row=event.target.closest('p[data-line]')
-  if(!row)return
-  event.preventDefault()
+  if(!row || event.button!==0)return
+  const selection=window.getSelection()
+  if(selection && !selection.isCollapsed && selection.containsNode(row,true))return
   const current=row.querySelector('.original')
   if(current){
    current.remove()
@@ -123,7 +124,7 @@ function enableComparison(article,id,signal){
   }catch{
    if(signal.aborted)return
    source=undefined
-   original.textContent='Não foi possível carregar o original. Clique com o botão direito para tentar novamente.'
+   original.textContent='Não foi possível carregar o original. Clique para tentar novamente.'
    original.classList.add('failed')
   }
  })
