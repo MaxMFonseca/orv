@@ -4,6 +4,8 @@
 
 Leitor independente em português brasileiro para a continuação de *Omniscient Reader’s Viewpoint*, de singNsong. Estão disponíveis os **81 capítulos de 790 a 870**.
 
+[![Página inicial do ORV Brasil com o trem sob o céu estrelado](docs/inicio.jpg)](https://maxmfonseca.github.io/orv/)
+
 ## Como usar
 
 - Busque um capítulo pelo número ou pelo título. Para retomar o último capítulo aberto, escolha **Continuar lendo**.
@@ -11,6 +13,8 @@ Leitor independente em português brasileiro para a continuação de *Omniscient
 - Use **Abrir EN** para mostrar todos os trechos em inglês do capítulo, inclusive quando alguns já estiverem abertos. **Recolher EN** fecha todos de uma vez.
 - Use **Marcar página** para guardar o capítulo nos marcadores e **Ampliar largura** para aumentar a área de leitura.
 - Para sair do leitor, clique fora da janela, use o botão **×** ou pressione **Esc**.
+
+![Capítulo 794 com o texto em inglês aberto abaixo do primeiro parágrafo em português](docs/leitor.jpg)
 
 A comparação busca o texto em inglês no GitHub sob demanda e precisa de conexão. O último capítulo, os marcadores e as preferências ficam no navegador, em `localStorage`, sem sincronização entre dispositivos.
 
