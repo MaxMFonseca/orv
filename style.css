@@ -120,7 +120,7 @@ article .outer.decorated{
 }
 article .note{font-size:.85em;color:#adbbd0}
 article .note::before{content:"※";margin-right:.4em}
-article hr{border:0;border-top:3px solid var(--ink,#e1e8f6);margin:1.75em 0}
+article hr{border:0;border-top:2px solid var(--ink,#e1e8f6);margin:1.75em 0}
 
 article .original,article .comparison-error{
  display:block;
