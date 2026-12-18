@@ -31,6 +31,8 @@ Em **Estilos de texto**, cada categoria tem uma prévia e uma configuração ind
 | Falas das Constelações | Simples, Faixa, Colchetes |
 | Falas dos Deuses Exteriores | Simples, Faixa, Moldura |
 
+O estilo **Vidro celeste** mantém os cartões azul-claros em todos os temas. Um brilho suave atravessa o fundo. A animação respeita a preferência do dispositivo por movimento reduzido.
+
 ## Executar localmente
 
 O site é estático e dispensa instalação de dependências ou compilação. Com Git e Python 3 disponíveis, execute os comandos abaixo.

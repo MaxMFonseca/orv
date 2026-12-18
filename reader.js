@@ -47,6 +47,7 @@ function show(title,html,controls=''){
  dialog.classList.toggle("reading",Boolean(controls))
  $('#reading-controls').innerHTML=controls
  $('#heading').textContent=title
+ clearCards()
  panel.innerHTML=html
  if(!dialog.open) dialog.showModal()
  dialog.scrollTop=0
@@ -126,6 +127,93 @@ function paragraph(line){
  else if(cls)el.className=cls
  el.textContent=cls?line.slice(3):line
  return el
+}
+
+// One low-resolution WebGL pass shared by the visible system windows.
+function makeCardShader(){
+ const surface=document.createElement('canvas')
+ surface.width=256
+ surface.height=128
+ const gl=surface.getContext('webgl',{antialias:false})
+ if(!gl)return null
+ const program=gl.createProgram()
+ function attach(type,source){
+  const shader=gl.createShader(type)
+  gl.shaderSource(shader,source)
+  gl.compileShader(shader)
+  gl.attachShader(program,shader)
+  gl.deleteShader(shader)
+ }
+ attach(gl.VERTEX_SHADER,`
+  attribute vec2 position;
+  varying vec2 uv;
+  void main(){ uv=position*.5+.5; gl_Position=vec4(position,0.,1.); }
+ `)
+ attach(gl.FRAGMENT_SHADER,`
+  precision mediump float;
+  varying vec2 uv;
+  uniform float time;
+  void main(){
+   float x=uv.x+.28*uv.y+.035*sin(uv.y*5.+time*.6);
+   float d=abs(fract(x*.5-time*.045+.17)-.5);
+   float glow=.54*exp(-d*d*85.)+.4*exp(-d*d*2500.);
+   gl_FragColor=vec4(vec3(.4,.9,1.)*glow,1.);
+  }
+ `)
+ gl.linkProgram(program)
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))return null
+ gl.useProgram(program)
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer())
+ gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW)
+ const position=gl.getAttribLocation(program,'position')
+ gl.enableVertexAttribArray(position)
+ gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0)
+ const time=gl.getUniformLocation(program,'time')
+ return ()=>{
+  gl.uniform1f(time,(performance.now()/1000)%200)
+  gl.drawArrays(gl.TRIANGLES,0,3)
+  return surface
+ }
+}
+
+const motion=matchMedia('(prefers-reduced-motion: reduce)')
+let drawCard,cardTimer
+const visibleCards=new Set()
+function updateCards(){
+ clearInterval(cardTimer)
+ if(motion.matches||document.hidden||!visibleCards.size)return
+ if(drawCard===undefined)drawCard=makeCardShader()
+ if(!drawCard)return
+ cardTimer=setInterval(()=>{
+  const surface=drawCard()
+  for(const canvas of visibleCards)canvas.getContext('2d').drawImage(surface,0,0)
+ },65)
+}
+const cardObserver=new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries){
+  if(isIntersecting&&target.isConnected)visibleCards.add(target)
+  else visibleCards.delete(target)
+ }
+ updateCards()
+})
+function clearCards(){
+ cardObserver.disconnect()
+ visibleCards.clear()
+ clearInterval(cardTimer)
+}
+motion.addEventListener('change',updateCards)
+document.addEventListener('visibilitychange',updateCards)
+dialog.addEventListener('close',clearCards)
+
+function observeCards(){
+ for(const card of panel.querySelectorAll('.card')){
+  const canvas=document.createElement('canvas')
+  canvas.width=256
+  canvas.height=128
+  canvas.setAttribute('aria-hidden','true')
+  card.prepend(canvas)
+  cardObserver.observe(canvas)
+ }
 }
 
 function systemCard(rows){
@@ -282,6 +370,7 @@ async function openPage(id){
  <button id="next">${next?'Próximo →':'Concluir ✓'}</button></div>`,controls)
  const article=$('article')
  article.append(...paragraphs)
+ observeCards()
  if(chapter)enableComparison(article,page,request.signal)
  setType()
  function applyWidth(){
@@ -397,6 +486,7 @@ $('#prefs').onclick=()=>{
    save()
   }
  }
+ observeCards()
  $('.themes').onchange=event=>{
   state.theme=event.target.value
   document.documentElement.dataset.theme=state.theme
