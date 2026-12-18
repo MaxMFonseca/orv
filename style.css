@@ -18,8 +18,9 @@ body:not(:has(#capitulos:target)) nav a:first-child,body:has(#capitulos:target) 
 .tools button{padding:7px}
 .tools button+button{border-left:1px solid var(--line);padding-left:25px}
 .hero{position:relative;isolation:isolate;height:clamp(670px,53vw,890px);display:flex;padding-top:67px}
+#sky{background:radial-gradient(ellipse at 72% 40%,#366eb2,#0e224a 35%,#050914 75%)}
 canvas,.hero:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.hero:after{content:"";background:linear-gradient(0deg,#050914,transparent 18%),linear-gradient(90deg,#040814ed,#05091791 37%,transparent 65%)}
+.hero:after{content:"";background:linear-gradient(0deg,#050914,transparent 18%),linear-gradient(90deg,#040814ed,#050917c9 41%,transparent 66%)}
 .label{font:bold 11px Arial;letter-spacing:2.5px;color:var(--blue);text-transform:uppercase}
 .label span{font-size:21px}
 b{width:32px;height:1px;background:#82afe990}
