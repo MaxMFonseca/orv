@@ -76,3 +76,12 @@ dialog input{width:40%;accent-color:var(--blue)}
 select{font:inherit;padding:6px;border-radius:6px}
 article p{color:#e1e8f6}
 dialog .bar{border-top:1px solid var(--line);padding-top:22px;margin-bottom:0;font-size:14px}
+#capitulos .label #range{font:inherit}
+summary{cursor:pointer;color:var(--blue);padding:24px 0}
+#toggle{margin:18px 0;color:var(--blue);font-size:15px}
+article{overflow-wrap:anywhere}
+article .system,article .voice{color:#b9dcff;background:#102440;border-left:2px solid var(--blue);padding:.7em 1em}
+article .voice{background:#1c1d39;color:#dad7ff;border-color:#b4aff4}
+article .quote{font-style:italic}
+article .note{font-size:.85em;color:#adbbd0;border-top:1px solid var(--line);padding-top:1em}
+article .break{text-align:center;letter-spacing:.5em}

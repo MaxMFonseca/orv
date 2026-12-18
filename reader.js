@@ -35,8 +35,8 @@ function show(title,html){
 }
 document.querySelectorAll('[data-about]').forEach(el=>el.onclick=()=>show('Sobre e créditos',`
  <p>ORV Brasil é um projeto independente de fãs de <em>Omniscient Reader’s Viewpoint</em>, de singNsong. Não há vínculo oficial com os autores ou a editora.</p>
- <p>O guia contém textos originais de apresentação. Nenhum capítulo da obra foi publicado aqui.</p>
- <p>O leitor foi desenvolvido do zero, com inspiração no projeto <a href="https://github.com/Bittu5134/ORV-Reader">ORV Reader, de Bittu5134 ↗</a></p>
+ <p>A continuação é uma retradução não oficial para o português brasileiro a partir do inglês. Usamos GPT para traduzir e revisar os capítulos. O texto pode conter erros. A versão em inglês está disponível no <a href="https://github.com/Bittu5134/ORV-Reader/tree/main/chapters/cont">ORV Reader, de Bittu5134 ↗</a></p>
+ <p>Agradecemos aos tradutores da versão em inglês. O site e o guia de leitura foram criados de forma independente.</p>
  <p>Os marcadores e as preferências ficam neste navegador.</p>`))
 
 function loadState(){
@@ -46,19 +46,65 @@ const state={marks:[],size:20,font:'serif',...loadState()}
 function save(){
  try{localStorage.setItem('orv-br',JSON.stringify(state))}catch{}
 }
+const numbers=[...sequel.keys()]
+const start=numbers[0], end=numbers.at(-1)
+$('#range').textContent=start===end?start??'':start+'–'+end
 function resume(){
- if(state.last!=null) $('#read span').textContent='Continuar lendo'
+ $('#read span').textContent=state.last!=null?'Continuar lendo':'Começar a ler'
 }
+if(!sequel.has(state.last)&&!guide[state.last])delete state.last
 resume()
-$('#read').onclick=()=>openPage(state.last??0)
-function openPage(id){
- const [title,...paragraphs]=guide[id]
+$('#read').onclick=()=>openPage(state.last??start??0)
+
+const styles={'<!>':'system','<&>':'quote','<@>':'voice','<#>':'voice','<?>':'note'}
+function paragraph(line){
+ const el=document.createElement('p')
+ const cls=styles[line.slice(0,3)]
+ if(cls)el.className=cls
+ el.textContent=cls?line.slice(3):line
+ if(line==='***')el.className='break'
+ return el
+}
+
+let request
+dialog.addEventListener('close',()=>request?.abort())
+async function openPage(id){
+ request?.abort()
+ const chapter=sequel.has(id)
+ const title=chapter?sequel.get(id):guide[id][0]
+ let paragraphs
+ if(chapter){
+  request=new AbortController()
+  const {signal}=request
+  show(title,'<p role="status">Carregando capítulo…</p>')
+  try{
+   const response=await fetch('capitulos/'+id+'.txt',{signal})
+   if(!response.ok)throw Error()
+   const [heading,...lines]=(await response.text()).split(/\r?\n/)
+   if(signal.aborted)return
+   paragraphs=lines.filter(line=>line.trim())
+   if(heading!==title||!paragraphs.length)throw Error()
+  }catch{
+   if(signal.aborted)return
+   show(title,'<p>Não foi possível carregar o capítulo.</p><button id="retry">Tentar novamente</button>')
+   $('#retry').onclick=()=>openPage(id)
+   return
+  }
+ }else{
+  paragraphs=guide[id].slice(1)
+ }
  state.last=id
  save()
  resume()
- show(title,`<div class="label">Guia de leitura · 0${id+1}</div>
- <article>${paragraphs.map(text=>`<p>${text}</p>`).join('')}</article>
- <div class="bar"><button id="toggle"></button><button id="next">${id+1<guide.length?'Próximo →':'Concluir ✓'}</button></div>`)
+ const section=chapter?'Continuação · Capítulo '+id:'Guia de leitura · 0'+(id+1)
+ const previous=chapter?id>start:id>0
+ const next=chapter?id<end:id+1<guide.length
+ show(title,`<div class="label">${section}</div>
+ <button id="toggle"></button>
+ <article></article>
+ <div class="bar">${previous?'<button id="prev">← Anterior</button>':''}
+ <button id="next">${next?'Próximo →':'Concluir ✓'}</button></div>`)
+ $('article').append(...paragraphs.map(paragraph))
  setType()
  const toggle=$('#toggle')
  function refresh(){
@@ -66,11 +112,12 @@ function openPage(id){
  }
  refresh()
  toggle.onclick=()=>{bookmark(id);refresh()}
+ if(previous)$('#prev').onclick=()=>openPage(id-1)
  $('#next').onclick=()=>{
-  if(id+1<guide.length)return openPage(id+1)
+  if(next)return openPage(id+1)
   delete state.last
   save()
-  $('#read span').textContent='Começar a ler'
+  resume()
   dialog.close()
  }
 }
@@ -81,19 +128,33 @@ function bookmark(id){
 }
 const normalize=text=>text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
 function render(saved=false){
- const target=saved?panel:$('#list')
- target.replaceChildren()
- guide.forEach(([title],id)=>{
+ const list=saved?panel:$('#list')
+ list.replaceChildren()
+ if(!saved)$('#guide').replaceChildren()
+ const query=normalize($('input').value.trim())
+ const entries=[...sequel,...guide.map(([title],id)=>[id,title])]
+ for(const [id,title] of entries){
+  const chapter=sequel.has(id)
+  const number=chapter?id:'0'+(id+1)
   const marked=state.marks.includes(id)
-  if(saved?!marked:!normalize('0'+(id+1)+' '+title).includes(normalize($('input').value.trim())))return
+  if(saved?!marked:!normalize(number+' '+title).includes(query))continue
   const row=document.createElement('div')
   row.className='row'
-  row.innerHTML=`<button><span>0${id+1}</span>${title}</button><button aria-label="${marked?'Desmarcar':'Marcar'} ${title}">${icon('mark',marked)}</button>`
+  row.innerHTML=`<button><span>${number}</span></button><button>${icon('mark',marked)}</button>`
+  row.firstChild.append(title)
   row.firstChild.onclick=()=>openPage(id)
+  row.lastChild.ariaLabel=(marked?'Desmarcar ':'Marcar ')+title
   row.lastChild.onclick=()=>{bookmark(id);if(saved)render(true)}
+  const target=saved||chapter?list:$('#guide')
   target.append(row)
- })
- if(!target.children.length)target.innerHTML=saved?'<p>Use o ícone de marcador ao lado de um título para salvá-lo aqui.</p>':'<p>Nenhum resultado encontrado.</p>'
+ }
+ if(!saved){
+  $('details').hidden=!$('#guide').children.length
+  if(query)$('details').open=true
+ }
+ if(!list.children.length&&(saved||$('details').hidden)){
+  list.innerHTML=saved?'<p>Use o ícone de marcador ao lado de um título para salvá-lo aqui.</p>':'<p>Nenhum resultado encontrado.</p>'
+ }
 }
 $('input').oninput=()=>render()
 $('#saved').onclick=()=>{show('Marcadores','');render(true)}

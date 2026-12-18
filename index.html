@@ -5,6 +5,7 @@
 <title>ORV Brasil — Ponto de Vista do Leitor Onisciente</title>
 <link rel="stylesheet" href="style.css">
 <script defer src="sky.js"></script>
+<script defer src="capitulos/indice.js"></script>
 <script defer src="reader.js"></script>
 <body id="inicio">
 <header><div class="wrap">
@@ -22,7 +23,7 @@
 <section class="hero">
 <canvas id="sky"></canvas><canvas id="ink"></canvas>
 <div class="wrap">
-<div class="label"><span>✦</span> WEBNOVEL <b></b> SING SHONG</div>
+<div class="label"><span>✦</span> WEBNOVEL <b></b> SINGNSONG</div>
 <h1>Ponto de Vista do<br><em>Leitor Onisciente</em></h1>
 <p>Durante dez anos, Kim Dokja foi o único leitor de uma história sobre o fim do mundo. Agora, essa história se tornou realidade.</p>
 <div class="actions"><button class="primary" id="read"><i data-icon="book"></i><span>Começar a ler</span></button>
@@ -31,9 +32,9 @@
 </section>
 <section id="capitulos" class="wrap">
 <div class="bar"><h2>Capítulos</h2><label><i data-icon="search"></i><input type="search" placeholder="Buscar capítulo" aria-label="Buscar capítulo"></label></div>
-<div class="label">Guia de leitura <b></b> ORV Brasil</div>
+<div class="label">ORV · Continuação <b></b> <span id="range"></span></div>
 <div id="list"></div>
-<p>Os capítulos da obra ainda não estão disponíveis.</p>
+<details><summary>Guia de leitura</summary><div id="guide"></div></details>
 </section>
 </main>
 <footer class="wrap">ORV Brasil · Projeto independente de fãs <button data-about>Sobre e créditos</button></footer>
