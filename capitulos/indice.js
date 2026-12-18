@@ -1,3 +1,4 @@
 const sequel = new Map([
   [790, "Episódio 37 — Cerimônia de formatura (6)"],
+  [791, "Episódio 37 — Cerimônia de formatura (7)"],
 ])
