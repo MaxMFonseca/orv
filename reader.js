@@ -65,6 +65,10 @@ const state={marks:[],size:20,font:'serif',...loadState()}
 function save(){
  try{localStorage.setItem('orv-br',JSON.stringify(state))}catch{}
 }
+function applyBackdrop(){
+ dialog.classList.toggle('deep-backdrop',Boolean(state.deepBackdrop))
+}
+applyBackdrop()
 const numbers=[...sequel.keys()]
 const start=numbers[0], end=numbers.at(-1)
 $('#range').textContent=start===end?start??'':start+'–'+end
@@ -199,7 +203,15 @@ $('#prefs').onclick=()=>{
  show('Preferências de leitura',`
  <label>Fonte<select><option value="serif">Com serifa</option><option value="sans-serif">Sem serifa</option></select></label>
  <label>Tamanho<input type="range" min="16" max="32" value="${state.size}"><output></output></label>
+ <label>Fundo mais escuro e desfocado<input id="deepBackdrop" type="checkbox"></label>
  <article><p>Uma história pode mudar o mundo de quem a lê.</p></article>`)
+ const backdrop=$('#deepBackdrop')
+ backdrop.checked=Boolean(state.deepBackdrop)
+ backdrop.onchange=()=>{
+  state.deepBackdrop=backdrop.checked
+  applyBackdrop()
+  save()
+ }
  $('select').value=state.font
  function update(){
   state.font=$('select').value

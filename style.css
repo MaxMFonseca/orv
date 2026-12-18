@@ -73,6 +73,8 @@ dialog h2{margin-bottom:24px;font-size:32px}
 dialog a,dialog .bar{color:var(--blue)}
 dialog label{margin-bottom:12px;justify-content:space-between}
 dialog input{width:40%;accent-color:var(--blue)}
+dialog input[type=checkbox]{flex:0 0 19px;height:19px;margin:0;cursor:pointer}
+dialog.deep-backdrop::backdrop{background:#010613e6;backdrop-filter:blur(20px)}
 select{font:inherit;padding:6px;border-radius:6px}
 article p{color:#e1e8f6}
 dialog .bar{border-top:1px solid var(--line);padding-top:22px;margin-bottom:0;font-size:14px}
