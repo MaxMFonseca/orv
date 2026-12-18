@@ -26,6 +26,7 @@ Em **Estilos de texto**, cada categoria tem uma prévia e uma configuração ind
 
 | Categoria | Opções |
 | --- | --- |
+| Cartões do sistema | Simples, Faixa, Vidro celeste |
 | Citações | Simples, Itálico, Cantos |
 | Falas das Constelações | Simples, Faixa, Colchetes |
 | Falas dos Deuses Exteriores | Simples, Faixa, Moldura |

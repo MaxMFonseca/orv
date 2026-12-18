@@ -95,6 +95,7 @@ $('#read').onclick=()=>openPage(state.last??pages.keys().next().value)
 
 const styles={'<!>':'system','<&>':'quote','<@>':'constellation','<#>':'outer','<?>':'note'}
 const richText={
+ card:{label:'Cartões do sistema',decoration:'Vidro celeste',sample:['[Três Maneiras de Sobreviver em um Mundo Arruinado]','Autor: tls123','3.149 capítulos.']},
  quote:{label:'Citações',decoration:'Cantos',sample:'「A probabilidade é suficiente.」'},
  constellation:{label:'Falas das Constelações',decoration:'Colchetes',sample:'[Fujam! Todos vocês…!]'},
  outer:{label:'Falas dos Deuses Exteriores',decoration:'Moldura',sample:'【Quer mesmo saber?】'}
@@ -125,6 +126,37 @@ function paragraph(line){
  else if(cls)el.className=cls
  el.textContent=cls?line.slice(3):line
  return el
+}
+
+function systemCard(rows){
+ const card=document.createElement('div')
+ formatText(card,'card')
+ if(rows.length>1&&/^(\[.*\]|<.*>)$/.test(rows[0].textContent)){
+  rows[0].classList.add('card-title')
+ }
+ card.append(...rows)
+ return card
+}
+
+function chapterRows(lines){
+ const rows=[]
+ let start=-1
+ lines.forEach((line,index)=>{
+  if(!line.trim())return
+  // Only paired separators are markup. Keep source offsets for English lookup.
+  if(line==='***')start=-1
+  if(line==='+'&&start>=0&&rows.length>start+1){
+   const content=rows.splice(start+1)
+   rows[start]=systemCard(content)
+   start=-1
+   return
+  }
+  if(line==='+')start=rows.length
+  const row=paragraph(line)
+  row.dataset.line=index+1
+  rows.push(row)
+ })
+ return rows
 }
 
 // Pin the original revision: blank lines and illustration slots count toward line numbers.
@@ -223,12 +255,7 @@ async function openPage(id){
    if(!response.ok)throw Error()
    const [heading,...lines]=(await response.text()).split(/\r?\n/)
    if(signal.aborted)return
-   paragraphs=lines.flatMap((line,index)=>{
-    if(!line.trim())return []
-    const row=paragraph(line)
-    row.dataset.line=index+1
-    return [row]
-   })
+   paragraphs=chapterRows(lines)
    if(heading!==title||!paragraphs.length)throw Error()
   }catch{
    if(signal.aborted)return
@@ -354,12 +381,14 @@ $('#prefs').onclick=()=>{
       <option value="new">${info.decoration}</option>
      </select>
     </label>
-    <p>${info.sample}</p>`).join('')}
+    <div></div>`).join('')}
   </details>
  </article>`)
  for(const select of panel.querySelectorAll('[data-kind]')){
   const kind=select.dataset.kind
-  const preview=select.closest('label').nextElementSibling
+  const placeholder=select.closest('label').nextElementSibling
+  const preview=kind==='card'?systemCard(richText.card.sample.map(paragraph)):paragraph(richText[kind].sample)
+  placeholder.replaceWith(preview)
   select.value=styleFor(kind)
   formatText(preview,kind)
   select.onchange=()=>{
