@@ -112,6 +112,11 @@ function paragraph(line){
 // Pin the original revision: blank lines and illustration slots count toward line numbers.
 const originalRoot='https://raw.githubusercontent.com/Bittu5134/ORV-Reader/530a47cc8c806e4d30ab701ba8da51938305dec1/chapters/cont'
 function enableComparison(article,id,signal){
+ const collapse=$('#collapseEnglish')
+ collapse.onclick=()=>{
+  article.querySelectorAll('.original').forEach(line=>line.remove())
+  collapse.disabled=true
+ }
  let source
  async function loadOriginal(){
   const response=await fetch(originalRoot+'/'+id+'.txt',{signal})
@@ -128,12 +133,14 @@ function enableComparison(article,id,signal){
   const current=row.querySelector('.original')
   if(current){
    current.remove()
+   collapse.disabled=!article.querySelector('.original')
    if(!current.classList.contains('failed'))return
   }
   const original=document.createElement('span')
   original.className='original'
   original.textContent='Carregando original…'
   row.append(original)
+  collapse.disabled=false
   try{
    source??=loadOriginal()
    const lines=await source
@@ -191,6 +198,7 @@ async function openPage(id){
  const controls=`<div class="label">${section}</div>
  <div class="reading-tools">
   <button id="toggle"></button>
+  ${chapter?'<button id="collapseEnglish" title="Recolher todos os trechos em inglês" disabled>Recolher EN</button>':''}
   <button id="widthToggle"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 3v18M22 3v18M5 12h14m-4-4 4 4-4 4M9 8l-4 4 4 4"/></svg><span></span></button>
  </div>`
  show(title,`<article></article>

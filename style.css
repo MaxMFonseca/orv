@@ -192,3 +192,4 @@ article .original:lang(en)::before{content:"EN";font:600 11px Arial,sans-serif;l
   .hero:after{background:linear-gradient(transparent 240px,var(--page) 360px)}
  }
 }
+.reading-tools button:disabled{opacity:.5;cursor:default;color:inherit}
