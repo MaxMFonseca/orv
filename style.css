@@ -10,7 +10,7 @@ header{background:#050915d9;border-bottom:1px solid var(--line);position:absolut
 header .wrap,footer,.bar{justify-content:space-between}
 header .wrap{height:82px}
 .brand{font:bold 30px Georgia;letter-spacing:2px;gap:9px}
-.brand .watch{width:44px;aspect-ratio:400/490;background:currentColor;mask:url(logos/watch-header.svg) center/contain no-repeat}
+.brand .watch{width:44px;aspect-ratio:400/490;background:currentColor;mask:url(logos/watch-header.svg?v=roman) center/contain no-repeat}
 .brand small{font:600 10px Arial;letter-spacing:3px;color:var(--blue);margin-top:5px}
 nav{position:absolute;left:50%;transform:translateX(-50%);gap:42px;color:#bbc5da;font-size:15px;height:100%}
 nav a{height:100%;position:relative}
