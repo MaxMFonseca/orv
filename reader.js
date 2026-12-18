@@ -62,7 +62,7 @@ function loadState(){
  try{return JSON.parse(localStorage.getItem('orv-br'))||{}}catch{return {}}
 }
 const state={theme:'blue',marks:[],size:20,font:'serif',...loadState()}
-const themes={light:'Claro',blue:'Azul',black:'Preto'}
+const themes={light:'Claro',cream:'Creme',blue:'Azul',black:'Preto'}
 if(!Object.hasOwn(themes,state.theme))state.theme='blue'
 document.documentElement.dataset.theme=state.theme
 function save(){
@@ -258,7 +258,7 @@ $('#prefs').onclick=()=>{
  </fieldset>
  <label>Fonte<select><option value="serif">Com serifa</option><option value="sans-serif">Sem serifa</option></select></label>
  <label>Tamanho<input type="range" min="16" max="32" value="${state.size}"><output></output></label>
- <label>Fundo mais escuro e desfocado<input id="deepBackdrop" type="checkbox"></label>
+ <label>Desfoque e tonalidade mais intensos<input id="deepBackdrop" type="checkbox"></label>
  <article><p>Uma história pode mudar o mundo de quem a lê.</p></article>`)
  $('.themes').onchange=event=>{
   state.theme=event.target.value

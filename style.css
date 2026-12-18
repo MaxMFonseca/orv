@@ -66,7 +66,10 @@ input{flex:1;min-width:0}
 footer{font-size:12px}
 }
 dialog{width:min(92%,680px);max-height:88dvh;background:#0a1223;color:inherit;border:1px solid #90bfff50;border-radius:16px;padding:clamp(22px,4vw,52px)}
-dialog::backdrop{background:#010613bc;backdrop-filter:blur(8px)}
+dialog::backdrop{--tint:1 6 19;background:rgb(var(--tint) / 74%);backdrop-filter:blur(8px)}
+[data-theme=light] dialog::backdrop{--tint:255 255 255}
+[data-theme=cream] dialog::backdrop{--tint:242 225 191}
+[data-theme=black] dialog::backdrop{--tint:0 0 0}
 body:has(dialog[open]){overflow:hidden}
 dialog form{float:right;font-size:28px;margin-left:12px}
 dialog h2{margin-bottom:24px;font-size:32px}
@@ -74,7 +77,7 @@ dialog a,dialog .bar{color:var(--blue)}
 dialog label{margin-bottom:12px;justify-content:space-between}
 dialog input{width:40%;accent-color:var(--blue)}
 dialog input[type=checkbox]{flex:0 0 19px;height:19px;margin:0;cursor:pointer}
-dialog.deep-backdrop::backdrop{background:#010613e6;backdrop-filter:blur(20px)}
+dialog.deep-backdrop::backdrop{background:rgb(var(--tint) / 90%);backdrop-filter:blur(20px)}
 select{font:inherit;padding:6px;border-radius:6px}
 article p{color:#e1e8f6}
 dialog .bar{border-top:1px solid var(--line);padding-top:22px;margin-bottom:0;font-size:14px}
@@ -110,12 +113,16 @@ article .original:lang(en)::before{content:"EN";font:600 11px Arial,sans-serif;l
 .themes label{flex:1;min-width:0;margin:0;padding:12px 4px;justify-content:center;gap:7px;cursor:pointer}
 .themes input{flex:none;appearance:none;width:18px;height:18px;border-radius:50%;border:1px solid #8493aa;margin:0}
 .themes [value=light]{background:#fff}
+.themes [value=cream]{background:#f5e5c4}
 .themes [value=blue]{background:#27579d}
 .themes [value=black]{background:#000}
 .themes label:has(:checked){border-color:var(--blue);color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
 .themes input:checked{outline:2px solid var(--blue);outline-offset:1px}
 .themes label:focus-within{outline:2px dashed currentColor;outline-offset:2px}
-@media(max-width:390px){.themes label{flex-direction:column}}
+@media(max-width:540px){
+ .themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .themes legend{grid-column:1/-1}
+}
 
 :root[data-theme=light]{
  color-scheme:light;
@@ -124,6 +131,15 @@ article .original:lang(en)::before{content:"EN";font:600 11px Arial,sans-serif;l
  --message:#e1edff;--voice:#f1ecff;--voice-ink:#503984;
  --veil:#f6f8fdea;
 }
+:root[data-theme=cream]{
+ color-scheme:light;
+ --page:#f2e5cb;--panel:#fff4dd;--ink:#38291f;--muted:#674f3b;--surface:#f4e5c9;
+ --blue:#85401d;--line:#6d482d40;--action:#783819;--button-text:#fff9ed;
+ --message:#f1dfbd;--voice:#eed7c5;--voice-ink:#633423;
+ --veil:#f2e5cbf2;
+}
+[data-theme=cream] canvas{filter:sepia(.85)}
+[data-theme=cream] b{background:var(--line)}
 :root[data-theme=black]{
  --page:#000;--panel:#000;--ink:#f4f4f4;--muted:#bdbdbd;--surface:#141414;
  --blue:#eee;--line:#ffffff35;--action:#eee;--button-text:#000;
@@ -131,7 +147,7 @@ article .original:lang(en)::before{content:"EN";font:600 11px Arial,sans-serif;l
  --veil:#000d;
 }
 [data-theme=black] canvas{filter:grayscale(1)}
-:root:is([data-theme=light],[data-theme=black]){
+:root:is([data-theme=light],[data-theme=cream],[data-theme=black]){
  background:var(--page);
  color:var(--ink);
  header{background:var(--veil)}
