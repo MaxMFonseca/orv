@@ -2,7 +2,7 @@
 
 [**Ler no navegador**](https://maxmfonseca.github.io/orv/#capitulos) · [Reportar um problema](https://github.com/MaxMFonseca/orv/issues)
 
-Leitor independente em português brasileiro para a continuação de *Omniscient Reader’s Viewpoint*, de singNsong. Estão disponíveis os **59 capítulos de 790 a 848**.
+Leitor independente em português brasileiro para a continuação de *Omniscient Reader’s Viewpoint*, de singNsong. Estão disponíveis os **60 capítulos de 790 a 849**.
 
 ## Como usar
 
