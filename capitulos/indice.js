@@ -15,6 +15,7 @@ const novel = new Map([
   [14, "Episódio 3 — Contrato (3)"],
   [15, "Episódio 3 — Contrato (4)"],
   [16, "Episódio 4 — A linha da hipocrisia (1)"],
+  [17, "Episódio 4 — A linha da hipocrisia (2)"],
 ])
 
 const sequel = new Map([
