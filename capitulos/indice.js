@@ -29,4 +29,5 @@ const sequel = new Map([
   [817, "Episódio 41 — Sofisma (1)"],
   [818, "Episódio 41 — Sofisma (2)"],
   [819, "Episódio 41 — Sofisma (3)"],
+  [820, "Episódio 41 — Sofisma (4)"],
 ])
