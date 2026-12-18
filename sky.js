@@ -90,13 +90,28 @@ function line(points,color,width=1){
  c.lineWidth=width
  c.stroke()
 }
+// Normalized pointer position, eased in the existing animation loop.
+const hero=ink.closest('.hero')
+let aimX=0,aimY=0,panX=0,panY=0
+function centerView(){
+ aimX=aimY=0
+}
+hero.addEventListener('pointermove',event=>{
+ if(event.pointerType!=='mouse'||motion.matches)return
+ const bounds=hero.getBoundingClientRect()
+ aimX=1-2*(event.clientX-bounds.left)/bounds.width
+ aimY=1-2*(event.clientY-bounds.top)/bounds.height
+})
+hero.addEventListener('pointerleave',centerView)
+window.addEventListener('blur',centerView)
+
 function cosmos(){
  for(const [u,v,r,k] of stars){
   c.globalAlpha=.53+.44*Math.sin(time*(.45+k)+u*97)
-  c.fillRect(u*w,v*h,1.6*r+.3,1.6*r+.3)
+  c.fillRect(u*w+panX*2,v*h+panY,1.6*r+.3,1.6*r+.3)
  }
  c.globalAlpha=1
- c.translate(x,y)
+ c.translate(x+panX*5,y+panY*3)
  c.scale(scale,scale)
  for(const path of [
   [[-416,3],[-330,-38],[-300,-101],[-216,-70],[-164,-116],[-93,-53],[0,0]],
@@ -152,7 +167,6 @@ function resize(){
   sky.width=Math.round(w*.75)
   sky.height=Math.round(h*.75)
   gl.viewport(0,0,sky.width,sky.height)
-  gl.uniform2f(uniform('center'),x*.75,(h-y)*.75)
   gl.uniform1f(uniform('radius'),150*scale)
  }
  buildCity()
@@ -160,6 +174,7 @@ function resize(){
 }
 function render(){
  if(gl){
+  gl.uniform2f(uniform('center'),(x+panX*3)*.75,(h-y-panY*2)*.75)
   gl.uniform1f(uniform('time'),time)
   gl.drawArrays(gl.TRIANGLES,0,3)
  }
@@ -167,13 +182,22 @@ function render(){
  c.save()
  c.fillStyle='#d7f3ff'
  cosmos()
+ // Absolute depth offsets in CSS pixels, independent of the scene scale.
+ c.setTransform(ink.width/w,0,0,ink.height/h,0,0)
+ c.translate(x+panX*10,y+panY*6)
+ c.scale(scale,scale)
  c.drawImage(city,-1600,-100)
+ c.translate(panX*6/scale,panY*3/scale)
  train()
  c.restore()
 }
 function tick(now){
  if(now-last>=40){
-  time+=Math.min(now-last,100)/1000
+  const dt=Math.min(now-last,100)/1000
+  const ease=1-Math.exp(-dt*6)
+  panX+=(aimX-panX)*ease
+  panY+=(aimY-panY)*ease
+  time+=dt
   last=now
   render()
  }
@@ -184,6 +208,10 @@ function schedule(){
  if(visible&&!document.hidden&&!motion.matches&&!document.querySelector('dialog').open){
   last=performance.now()
   frame=requestAnimationFrame(tick)
+ }else{
+  centerView()
+  panX=panY=0
+  if(motion.matches&&scale)render()
  }
 }
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(ink)
@@ -192,7 +220,7 @@ document.addEventListener('visibilitychange',schedule)
 motion.addEventListener('change',schedule)
 new MutationObserver(schedule).observe(document.querySelector('dialog'),{attributes:true,attributeFilter:['open']})
 
-// Cache the Seoul skyline and elevated track. Coordinates are relative to the star.
+// Cache the Seoul skyline. Coordinates are relative to the star.
 function buildCity(){
  city.width=2500
  city.height=1050
@@ -230,7 +258,13 @@ function buildCity(){
    g.restore()
   }
  }
- g.transform(1,-.14,0,1,0,266)
+}
+function train(){
+ c.transform(1,-.14,0,1,0,266)
+ function rect(color,a,b,width,height){
+  c.fillStyle=color
+  c.fillRect(a,b,width,height)
+ }
  rect('#020815',-1600,0,2500,20)
  for(let a=-1550;a<900;a+=128){
   rect('#030918',a,18,21,450)
@@ -239,13 +273,10 @@ function buildCity(){
  }
  rect('#173461',-1600,4,2500,2)
  rect('#8dcfff',-1600,0,2500,1)
-}
-function train(){
- c.transform(1,-.14,0,1,0,266)
  const front=920-(time*59+1180)%3620
  for(let car=0;car<10;car++){
   const a=front+car*186
-  if(a<-x/scale-186||a>(w-x)/scale)continue
+  if(a<(-x-16)/scale-186||a>(w-x+16)/scale)continue
   c.save()
   c.translate(a,0)
   function box(color,left,top,width,height){
