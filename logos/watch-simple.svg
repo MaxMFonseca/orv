@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 320" fill="white">
+  <title>ORV — Relógio de bolso</title>
+  <g stroke="white" fill="none" stroke-width="12">
+    <circle cx="128" cy="194" r="114"/>
+    <circle cx="128" cy="36" r="25" stroke-width="10"/>
+  </g>
+  <path d="M118 57h20v23h-20zM111 52h34v11h-34z"/>
+  <g transform="translate(128 194)">
+    <path d="M0-97Q3-74 21-72Q3-70 0-47Q-3-70-21-72Q-3-74 0-97Z"/>
+    <path d="M-96-5h19V5h-19zM77-5h19V5H77zM-5 77H5v19H-5z"/>
+    <path transform="rotate(68)" d="M0-88 8-60 5 0H-5L-8-60Z"/>
+    <path transform="rotate(226)" d="M0-70 10-47 6 0H-6L-10-47Z"/>
+    <circle r="13"/>
+  </g>
+</svg>
