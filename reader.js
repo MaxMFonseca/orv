@@ -99,6 +99,13 @@ function formatText(el,kind){
  if(mode==='current')el.classList.add(kind==='quote'?'italic':'voice')
  if(mode==='new')el.classList.add('decorated')
 }
+function readingStats(paragraphs){
+ const text=paragraphs.map(row=>row.textContent).join(' ')
+ const words=text.match(/[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/gu)?.length??0
+ const minutes=Math.ceil(words/200)
+ return `${words.toLocaleString('pt-BR')} ${words===1?'palavra':'palavras'} · ~${minutes} min de leitura`
+}
+
 function paragraph(line){
  if(line==='***')return document.createElement('hr')
  const el=document.createElement('p')
@@ -225,6 +232,7 @@ async function openPage(id){
  const previous=chapter?id>start:id>0
  const next=chapter?id<end:id+1<guide.length
  const controls=`<div class="label">${section}</div>
+ ${chapter?`<div class="reading-stats">${readingStats(paragraphs)}</div>`:''}
  <div class="reading-tools">
   <button id="toggle"></button>
   ${chapter?'<button id="toggleEnglish"></button>':''}
