@@ -35,7 +35,7 @@ Não sei por quê, mas tinha uma forte convicção disso.
 Então, o que deixei passar?
 Não precisei pensar muito.
 <!>[A habilidade exclusiva ‘Incitar Nv. 10’ é ativada!]
-O semáforo dissera: ‘Se você tem dificuldade para enxergar, levante a mão direita e atravesse.’
+O semáforo tinha dito: ‘Se você tem dificuldade para enxergar, levante a mão direita e atravesse.’
 Nem com [Incitar] eu tinha conseguido incutir o conceito de tempo no semáforo.
 Mas e se o alvo fosse ‘eu’?
 “Eu não enxergo.”
@@ -43,13 +43,13 @@ Assim que usei [Incitar], minha visão mergulhou nas trevas. Na escuridão absol
 Um passo. Outro. Mais um.
 O som dos meus passos estava mais alto que de costume. Será que é isso mesmo? Se continuar andando assim, vou conseguir chegar ao outro lado da faixa? Será que vai aparecer um carro do nada e me atropelar?
 O Medo de estar errado. Aquela desolação sem vida me sufocava.
-Dei mais alguns passos e, aos poucos, a audição começou a ocupar o lugar que a visão deixara vago. Havia ali um outro mundo feito de sons.
+Dei mais alguns passos e, aos poucos, comecei a me guiar pelo que ouvia. Ali existia outro mundo, todo feito de sons.
 Naquela escuridão tão nítida, os sons antes emaranhados começaram a se separar um a um.
 O som da minha respiração. Dos meus passos. O roçar seco da minha roupa. O bater de dentes do Cabeça de Tubarão.
 E... E o som de alguém andando ao meu lado.
 <#>【Você está indo bem.】
 Fiquei arrepiado da cabeça aos pés.
-Quem diabos é? Quem está falando? Levei um susto tão grande que disparei pela faixa e atravessei num instante. Quando abri os olhos, depois de completar o número de passos que tinha calculado de cabeça, já tinha passado um bom trecho do fim da faixa.
+Quem diabos é? Quem está falando? Levei um susto tão grande que disparei pela faixa e atravessei num instante. Quando abri os olhos, depois de completar o número de passos que tinha calculado de cabeça, a faixa já tinha ficado bem pra trás.
 <!>[O efeito da habilidade exclusiva ‘Incitar Nv. 10’ foi desfeito.]
 Não vi quem tinha falado comigo.
 Que diabos foi aquilo?
@@ -131,7 +131,7 @@ Meu plano era dar um jeito de entrar e ganhar tempo para pensar no próximo pass
 Só que não havia sinal do abrigo em lugar nenhum.
 Estranho. ‘Maneiras de Sobreviver’ dizia com todas as letras que era por aqui.
 Então uma informação me passou pela cabeça.
-<&>「Nas últimas três expedições ao Reino do Medo, as equipes não saíram a salvo.」
+<&>「Nas últimas três expedições ao Reino do Medo, ninguém voltou vivo.」
 E se já houvesse sinais de anormalidade nas ‘expedições’ desta linha de mundo?
 E se os Medos da Área de Entrada do Reino do Medo tivessem sido substituídos por outros que eu não conhecia?
 Ou seja...
