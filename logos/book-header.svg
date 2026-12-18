@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="white">
+  <title>ORV Brasil — Livro celeste</title>
+  <path d="M32 1C33.5 13 35 15 45 17 35 19 33.5 21 32 34 30.5 21 29 19 19 17 29 15 30.5 13 32 1Z"/>
+  <path d="M14 9l1.5 4.5L20 15l-4.5 1.5L14 21l-1.5-4.5L8 15l4.5-1.5ZM49 4l1.5 4.5L55 10l-4.5 1.5L49 16l-1.5-4.5L43 10l4.5-1.5Z"/>
+  <circle cx="22" cy="6" r="1.5"/><circle cx="51" cy="21" r="1.5"/>
+  <g id="page">
+    <path d="M9 26Q22 26 30.5 36V54Q22 46 9 46ZM2 32H6V49Q20 49 32 59V62Q17 54 2 55Z"/>
+  </g>
+  <use href="#page" transform="translate(64 0) scale(-1 1)"/>
+</svg>

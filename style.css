@@ -10,7 +10,7 @@ header{background:#050915d9;border-bottom:1px solid var(--line);position:absolut
 header .wrap,footer,.bar{justify-content:space-between}
 header .wrap{height:92px}
 .brand{font:bold 32px Georgia;letter-spacing:2px;gap:9px}
-.brand .watch{width:54px;aspect-ratio:44/54;background:currentColor;mask:url(logos/watch-header.svg?v=compass) center/contain no-repeat}
+.brand .book{width:54px;aspect-ratio:1;background:currentColor;mask:url(logos/book-header.svg) center/contain no-repeat}
 .brand small{font:600 10px Arial;letter-spacing:3px;color:var(--blue);margin-top:5px}
 nav{position:absolute;left:50%;transform:translateX(-50%);gap:42px;color:#bbc5da;font-size:15px;height:100%}
 nav a{height:100%;position:relative}
@@ -49,7 +49,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:#acb
 @media(max-width:759px){
 header .wrap{height:70px}
 .brand{font-size:21px;gap:4px}
-.brand .watch{width:40px}
+.brand .book{width:40px}
 .brand small,nav a{display:none}
 nav{left:auto;right:34%;transform:none;font-size:14px}
 .tools{gap:4px}
