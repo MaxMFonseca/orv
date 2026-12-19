@@ -1,6 +1,6 @@
 # ORV Brasil
 
-[**Ler no navegador**](https://maxmfonseca.github.io/orv/#capitulos) · [**orv-br.pages.dev**](https://orv-br.pages.dev/) · [Reportar um problema](https://github.com/MaxMFonseca/orv/issues)
+[**maxmfonseca.github.io/orv**](https://maxmfonseca.github.io/orv) · [**orv-br.pages.dev**](https://orv-br.pages.dev) · [Reportar um problema](https://github.com/MaxMFonseca/orv/issues)
 
 Leitor independente em português brasileiro para *Omniscient Reader’s Viewpoint*, de singNsong. Estão disponíveis **111 capítulos**, sendo **1 a 30** da história principal e **790 a 870** da continuação.
 
