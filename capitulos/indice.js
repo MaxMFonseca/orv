@@ -143,4 +143,5 @@ const sequel = new Map([
   [977, "Episódio 58 — Constelação de grau mítico (9)"],
   [978, "Episódio 58 — Constelação de grau mítico (10)"],
   [979, "Episódio 58 — Constelação de grau mítico (11)"],
+  [980, "Episódio 59 — Que tipo de final (1)"],
 ])
