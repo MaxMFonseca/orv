@@ -153,4 +153,5 @@ const sequel = new Map([
   [987, "Episódio 59 — Que tipo de final (8)"],
   [988, "Episódio 59 — Que tipo de final (9)"],
   [989, "Episódio 59 — Que tipo de final (10)"],
+  [990, "Episódio 59 — Que tipo de final (11)"],
 ])
