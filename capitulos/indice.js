@@ -182,4 +182,5 @@ const sequel = new Map([
   [1016, "Episódio 62 — Kim Dokja do Campo de Neve (6)"],
   [1017, "Episódio 62 — Kim Dokja do Campo de Neve (7)"],
   [1018, "Episódio 62 — Kim Dokja do Campo de Neve (8)"],
+  [1019, "Episódio 62 — Kim Dokja do Campo de Neve (9)"],
 ])
