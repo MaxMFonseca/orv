@@ -169,4 +169,5 @@ const sequel = new Map([
   [1003, "Episódio 61 — Prisioneiro da Tiara de Ouro (3)"],
   [1004, "Episódio 61 — Prisioneiro da Tiara de Ouro (4)"],
   [1005, "Episódio 61 — Prisioneiro da Tiara de Ouro (5)"],
+  [1006, "Episódio 61 — Prisioneiro da Tiara de Ouro (6)"],
 ])
