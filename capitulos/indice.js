@@ -216,4 +216,5 @@ const sequel = new Map([
   [1050, "Episódio 65 — O Último Banquete (1)"],
   [1051, "Episódio 65 — O Último Banquete (2)"],
   [1052, "Episódio 65 — O Último Banquete (3)"],
+  [1053, "Episódio 66 — O Lobo que Engoliu um Deus (1)"],
 ])
