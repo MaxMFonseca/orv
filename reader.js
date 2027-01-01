@@ -247,8 +247,13 @@ function chapterRows(lines){
  return rows
 }
 
-// Pin the original revision: blank lines and illustration slots count toward line numbers.
-const originalRoot='https://raw.githubusercontent.com/Bittu5134/ORV-Reader/530a47cc8c806e4d30ab701ba8da51938305dec1/chapters'
+// Pin both revisions because the newer source removes blank lines in earlier chapters.
+function originalRoot(group,number){
+ const revision=group==='cont'&&number>=1069
+  ? '7a2f24901eac8d3e082dcf67f24d8709bba1b4e9'
+  : '530a47cc8c806e4d30ab701ba8da51938305dec1'
+ return 'https://raw.githubusercontent.com/Bittu5134/ORV-Reader/'+revision+'/chapters'
+}
 function enableComparison(article,{group,number},signal){
  const toggle=$('#toggleEnglish')
  const rows=article.querySelectorAll('p[data-line]')
@@ -273,7 +278,7 @@ function enableComparison(article,{group,number},signal){
  async function loadOriginal(){
   const main=group==='orv'
   const file=main?'chap_'+String(number).padStart(5,'0'):number
-  const response=await fetch(originalRoot+'/'+group+'/'+file+'.txt',{signal})
+  const response=await fetch(originalRoot(group,number)+'/'+group+'/'+file+'.txt',{signal})
   if(!response.ok)throw Error()
   const lines=(await response.text()).split(/\r?\n/)
   if(!lines[0].startsWith(main?'<title>Ch '+number+':':'<title>'+number+' '))throw Error()

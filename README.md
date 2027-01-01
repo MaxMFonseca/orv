@@ -2,7 +2,7 @@
 
 [**maxmfonseca.github.io/orv**](https://maxmfonseca.github.io/orv) · [**orv-br.pages.dev**](https://orv-br.pages.dev) · [Reportar um problema](https://github.com/MaxMFonseca/orv/issues)
 
-Leitor independente em português brasileiro para *Omniscient Reader’s Viewpoint*, de singNsong. Estão disponíveis **111 capítulos**, sendo **1 a 30** da história principal e **790 a 870** da continuação.
+Leitor independente em português brasileiro para *Omniscient Reader’s Viewpoint*, de singNsong. Estão disponíveis **233 capítulos**, sendo **1 a 30** da história principal e **790 a 870** e **950 a 1071** da continuação.
 
 [![Página inicial do ORV Brasil com o trem sob o céu estrelado](docs/inicio.jpg)](https://maxmfonseca.github.io/orv/)
 
@@ -62,7 +62,7 @@ O GitHub Pages publica a raiz da branch `main`. Ao alterar CSS ou JavaScript, at
 
 Consulte o [guia de tradução e revisão](capitulos/AGENTS.md) para exemplos de estilo, vozes dos personagens e glossário.
 
-A primeira linha de cada arquivo deve ser idêntica ao título em `capitulos/indice.js`. A comparação usa **o número da linha** na [revisão inglesa de referência](https://github.com/Bittu5134/ORV-Reader/tree/530a47cc8c806e4d30ab701ba8da51938305dec1/chapters/). Ao revisar, preserve as quebras de linha e as linhas vazias reservadas às ilustrações. Dividir ou juntar parágrafos pode deslocar todas as comparações seguintes.
+A primeira linha de cada arquivo deve ser idêntica ao título em `capitulos/indice.js`. A comparação usa **o número da linha** na [revisão inglesa de referência](https://github.com/Bittu5134/ORV-Reader/tree/530a47cc8c806e4d30ab701ba8da51938305dec1/chapters/) até o capítulo 1068 e na [nova revisão a partir do 1069](https://github.com/Bittu5134/ORV-Reader/tree/7a2f24901eac8d3e082dcf67f24d8709bba1b4e9/chapters/cont/). Ao revisar, preserve as quebras de linha e as linhas vazias reservadas às ilustrações. Dividir ou juntar parágrafos pode deslocar todas as comparações seguintes.
 
 | Marcador no início da linha | Significado |
 | --- | --- |

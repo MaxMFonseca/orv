@@ -24,7 +24,7 @@ Use os exemplos como referência de ritmo. Trocar “para” por “pra” não 
 
 ## Fonte e fidelidade
 
-1. Traduza diretamente com GPT a partir do [texto inglês de referência](https://github.com/Bittu5134/ORV-Reader/tree/530a47cc8c806e4d30ab701ba8da51938305dec1/chapters/). Não use um tradutor automático externo ou offline para produzir o rascunho. Em revisões, consulte o inglês e os parágrafos vizinhos antes de mudar o sentido.
+1. Traduza diretamente com GPT a partir do [texto inglês de referência](https://github.com/Bittu5134/ORV-Reader/tree/530a47cc8c806e4d30ab701ba8da51938305dec1/chapters/) até o capítulo 1068 e da [nova revisão a partir do 1069](https://github.com/Bittu5134/ORV-Reader/tree/7a2f24901eac8d3e082dcf67f24d8709bba1b4e9/chapters/cont/). Não use um tradutor automático externo ou offline para produzir o rascunho. Em revisões, consulte o inglês e os parágrafos vizinhos antes de mudar o sentido.
 2. Confira sujeitos, negações, condição, tempo verbal, cronologia e quem está falando. Diferencie rodadas e versões do mesmo personagem. Não use conhecimento de capítulos futuros para antecipar uma revelação.
 3. Se o inglês parecer truncado, procure a mesma fala, item ou regra em outra cena. Quando a dúvida persistir, preserve a ambiguidade e informe capítulo, linha e interpretação na entrega. Não invente detalhes para preencher lacunas.
 4. Antes do commit, peça a outro agente que compare a tradução com a fonte e aponte omissões, inversões de sentido, inconsistências de voz e trechos literais. Confira as correções em contexto.
