@@ -232,4 +232,5 @@ const sequel = new Map([
   [1066, "Episódio 67 — A Serpente do Mundo (4)"],
   [1067, "Episódio 67 — A Serpente do Mundo (5)"],
   [1068, "Episódio 67 — A Serpente do Mundo (6)"],
+  [1069, "Episódio 68 — História Supergigante (1)"],
 ])
