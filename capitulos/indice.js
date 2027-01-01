@@ -222,4 +222,5 @@ const sequel = new Map([
   [1056, "Episódio 66 — O Lobo que Engoliu um Deus (4)"],
   [1057, "Episódio 66 — O Lobo que Engoliu um Deus (5)"],
   [1058, "Episódio 66 — O Lobo que Engoliu um Deus (6)"],
+  [1059, "Episódio 66 — O Lobo que Engoliu um Deus (7)"],
 ])
