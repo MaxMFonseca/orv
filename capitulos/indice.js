@@ -32,6 +32,7 @@ const novel = new Map([
   [31, "Episódio 7 — Proprietário (4)"],
   [32, "Episódio 7 — Proprietário (5)"],
   [33, "Episódio 8 — Defesa de emergência (1)"],
+  [34, "Episódio 8 — Defesa de emergência (2)"],
 ])
 
 const sequel = new Map([
