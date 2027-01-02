@@ -2,7 +2,7 @@
 
 [**maxmfonseca.github.io/orv**](https://maxmfonseca.github.io/orv) · [**orv-br.pages.dev**](https://orv-br.pages.dev) · [Reportar um problema](https://github.com/MaxMFonseca/orv/issues)
 
-Leitor independente em português brasileiro para *Omniscient Reader’s Viewpoint*, de singNsong. Estão disponíveis **233 capítulos**, sendo **1 a 30** da história principal e **790 a 870** e **950 a 1071** da continuação.
+Leitor independente em português brasileiro para *Omniscient Reader’s Viewpoint*, de singNsong. Estão disponíveis **238 capítulos**, sendo **1 a 35** da história principal e **790 a 870** e **950 a 1071** da continuação.
 
 [![Página inicial do ORV Brasil com o trem sob o céu estrelado](docs/inicio.jpg)](https://maxmfonseca.github.io/orv/)
 
